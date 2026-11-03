@@ -1,0 +1,87 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { site } from '@/data/site';
+
+const items: { icon: IconName; title: string; sub: string }[] = [
+  { icon: 'stethoscope', title: 'Médicas', sub: 'colegiadas' },
+  { icon: 'shield', title: 'Productos con', sub: 'registro sanitario' },
+  { icon: 'spark', title: 'Tecnología', sub: 'avanzada' },
+  { icon: 'scan', title: 'Evaluación', sub: 'personalizada' },
+  { icon: 'user', title: 'Resultados', sub: 'naturales' },
+  { icon: 'flask', title: 'Protocolos de', sub: 'bioseguridad' },
+];
+---
+
+<!--
+  Altura fija para que quepa en la primera pantalla junto al banner:
+  88px en móvil/tablet (cinta), 150px desde xl (fila). Ver min-h del HeroSlider.
+-->
+<section aria-labelledby="clinic-title" class="border-b border-sage-100 bg-paper">
+  <!-- Cinta animada: móvil y tablet -->
+  <div class="relative h-[88px] overflow-hidden border-b border-sage-100 xl:hidden" aria-label="Por qué elegirnos">
+    <div class="trust-marquee flex h-full w-max items-center">
+      {
+        [0, 1].map((copy) => (
+          <ul class="flex shrink-0 items-center" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {items.map((it) => (
+              <li class="flex shrink-0 items-center gap-3 px-6">
+                <Icon name={it.icon} size={28} stroke={1.1} class="text-sage-800" />
+                <p class="whitespace-nowrap text-[13px] leading-tight text-ink">
+                  {it.title}
+                  <br />
+                  <strong class="font-medium">{it.sub}</strong>
+                </p>
+                <span class="ml-6 h-1.5 w-1.5 rotate-45 bg-blush-300" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-paper to-transparent"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-paper to-transparent"></div>
+  </div>
+
+  <div class="container-x py-12 text-center xl:grid xl:h-[150px] xl:grid-cols-12 xl:items-center xl:gap-8 xl:py-0 xl:text-left">
+    <div class="xl:col-span-4">
+      <h1 id="clinic-title" class="text-[2.1rem] leading-tight sm:text-5xl xl:text-[1.9rem] 2xl:text-[2.15rem]">
+        Clínica de medicina estética en <em>{site.city}</em>
+      </h1>
+      <p class="mx-auto mt-3 max-w-xl text-sage-700 xl:mt-2 xl:text-[15px] xl:leading-snug">
+        Rostro, piel, cuerpo y láser, siempre con criterio médico.
+      </p>
+    </div>
+
+    <!-- Fila fija: escritorio -->
+    <ul class="hidden xl:col-span-8 xl:grid xl:grid-cols-6 xl:divide-x xl:divide-sage-100">
+      {
+        items.map((it) => (
+          <li class="flex flex-col items-center px-3 text-center">
+            <Icon name={it.icon} size={32} stroke={1.1} class="text-sage-800" />
+            <p class="mt-2.5 text-[13px] leading-snug text-ink 2xl:text-[14px]">
+              {it.title}
+              <br />
+              <strong class="font-medium">{it.sub}</strong>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .trust-marquee {
+    animation: trust-scroll 32s linear infinite;
+  }
+  .trust-marquee:hover {
+    animation-play-state: paused;
+  }
+  @keyframes trust-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trust-marquee { animation: none; overflow-x: auto; }
+  }
+</style>

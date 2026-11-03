@@ -1,0 +1,55 @@
+---
+import { getImage } from 'astro:assets';
+import ServiceExplorer, { type ExplorerCategory } from './islands/ServiceExplorer';
+import { categories } from '@/data/services';
+import { site } from '@/data/site';
+
+// Pre-optimizamos las imágenes en build (WebP + srcset) y las pasamos a la isla React.
+const widths = [360, 540, 720];
+const data: ExplorerCategory[] = await Promise.all(
+  categories.map(async (c) => ({
+    id: c.id,
+    code: c.code,
+    label: c.label,
+    title: c.title,
+    intro: c.intro,
+    services: await Promise.all(
+      c.services.map(async (s) => {
+        const img = await getImage({ src: s.image, widths, format: 'webp', width: 720 });
+        return {
+          slug: s.slug,
+          name: s.name,
+          concern: s.concern,
+          benefit: s.benefit,
+          tags: s.tags,
+          img: {
+            src: img.src,
+            srcset: img.srcSet.attribute,
+            width: Number(img.attributes.width ?? 720),
+            height: Number(img.attributes.height ?? 720),
+          },
+        };
+      }),
+    ),
+  })),
+);
+---
+
+<section id="tratamientos" aria-labelledby="tratamientos-title" class="bg-sage-50 py-24 sm:py-32">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow">Tratamientos</p>
+      <h2 id="tratamientos-title" class="mt-5 text-5xl sm:text-6xl">
+        Un cuidado pensado <em>para ti</em>
+      </h2>
+      <p class="mt-6 text-lg text-sage-700">
+        Cada tratamiento comienza con una valoración médica, para elegir contigo la técnica que tu piel realmente
+        necesita.
+      </p>
+    </div>
+
+    <div class="mt-12">
+      <ServiceExplorer client:visible categories={data} waBase={`https://wa.me/${site.whatsapp}?text=`} />
+    </div>
+  </div>
+</section>

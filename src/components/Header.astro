@@ -1,0 +1,62 @@
+---
+import { Image, getImage } from 'astro:assets';
+import logo from '@/assets/img/logo-color.png';
+import Icon from './Icon.astro';
+import MobileMenu from './islands/MobileMenu';
+import { nav, site, waLink } from '@/data/site';
+
+const menuLogo = await getImage({ src: logo, width: 268, format: 'webp' });
+---
+
+<div class="hidden bg-sage-800 text-[13px] text-sage-100 md:block">
+  <div class="container-x flex h-9 items-center justify-between">
+    <p class="flex items-center gap-2">
+      <Icon name="pin" size={15} />
+      {site.address}
+    </p>
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-2"><Icon name="clock" size={15} />{site.hours[0].days} · {site.hours[0].time}</span>
+      <a href={`tel:${site.phoneE164}`} class="flex items-center gap-2 hover:text-white"
+        ><Icon name="phone" size={15} />{site.phoneDisplay}</a
+      >
+    </div>
+  </div>
+</div>
+
+<header class="sticky top-0 z-50 border-b border-sage-100 bg-paper/90 backdrop-blur-md">
+  <div class="container-x flex h-[76px] items-center justify-between gap-6">
+    <a href="/" class="shrink-0" aria-label="LaClinic · Estética avanzada — Inicio">
+      <Image src={logo} alt="LaClinic Estética avanzada" width={156} height={51} loading="eager" class="h-[44px] w-auto" />
+    </a>
+
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-9 text-[15px]">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} class="relative py-2 text-ink/85 transition-colors hover:text-ink after:absolute after:left-1/2 after:-bottom-0.5 after:h-1.5 after:w-1.5 after:-translate-x-1/2 after:rotate-45 after:scale-0 after:bg-blush-500 after:transition-transform hover:after:scale-100">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={waLink()} data-booking class="btn btn-primary hidden !px-5 !py-3 sm:inline-flex">
+        Reservar cita
+      </a>
+      <div class="lg:hidden">
+        <MobileMenu
+          client:media="(max-width: 1023px)"
+          items={nav}
+          phone={site.phoneDisplay}
+          phoneHref={`tel:${site.phoneE164}`}
+          waHref={waLink()}
+          logoSrc={menuLogo.src}
+        />
+      </div>
+    </div>
+  </div>
+</header>

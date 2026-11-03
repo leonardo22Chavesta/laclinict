@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import dra from '@/assets/img/dranaty.jpg';
+import team from '@/assets/img/whyus-natyfran.jpg';
+import { site, waLink } from '@/data/site';
+
+const values = [
+  { title: 'Escucha', text: 'Primero entendemos qué te preocupa y qué esperas.' },
+  { title: 'Criterio médico', text: 'Solo indicamos lo que tu piel necesita.' },
+  { title: 'Naturalidad', text: 'Dosis justas para que te veas como tú, pero descansada.' },
+  { title: 'Acompañamiento', text: 'Seguimiento cercano antes, durante y después.' },
+];
+---
+
+<section id="equipo" aria-labelledby="equipo-title" class="relative overflow-hidden bg-cream py-24 sm:py-32">
+  <div class="container-x relative grid gap-16 lg:grid-cols-12 lg:items-center lg:gap-10">
+    <div class="lg:col-span-5">
+      <div class="photo-offset mx-auto max-w-sm lg:mx-0">
+        <Image
+          src={dra}
+          alt={`${site.medicalDirector.name}, directora médica de LaClinic`}
+          widths={[400, 500]}
+          sizes="(min-width:1024px) 400px, 80vw"
+          class="aspect-[500/647] w-full rounded-2xl object-cover"
+        />
+        <div class="absolute -bottom-8 left-6 rounded-xl bg-paper px-5 py-4 shadow-[0_8px_30px_-12px_rgba(30,36,31,0.18)] sm:-left-8">
+          <p class="font-display text-2xl leading-tight">{site.medicalDirector.name}</p>
+          <p class="mt-0.5 text-[13px] text-sage-700">{site.medicalDirector.role}</p>
+          <p class="text-[13px] text-sage-700">{site.medicalDirector.license}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <p class="eyebrow">Nuestro equipo</p>
+      <h2 id="equipo-title" class="mt-5 text-5xl sm:text-6xl">
+        Medicina estética <em>con alma</em>
+      </h2>
+      <p class="mt-6 text-lg text-sage-800">
+        LaClinic nació del deseo de ofrecer una estética honesta y cercana. Nuestro equipo médico combina rigor
+        clínico con una mirada sensible: cada rostro es único y merece un plan hecho a su medida.
+      </p>
+
+      <dl class="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {
+          values.map((v) => (
+            <div class="border-t border-sage-200 pt-5">
+              <dt class="font-display text-2xl">{v.title}</dt>
+              <dd class="mt-1 text-[15px] text-sage-700">{v.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <figure class="mt-12 grid gap-5 rounded-2xl bg-paper p-3 sm:grid-cols-[1.1fr_1fr] sm:items-center">
+        <Image src={team} alt="Equipo médico de LaClinic" widths={[400, 600, 810]} sizes="(min-width:640px) 320px, 100vw" class="w-full rounded-xl object-cover" />
+        <figcaption class="px-3 pb-3 sm:px-2 sm:pb-0">
+          <p class="font-display text-3xl">¿Conversamos?</p>
+          <p class="mt-2 text-[15px] text-sage-700">
+            Cuéntanos qué te gustaría mejorar. La primera conversación es para escucharte.
+          </p>
+          <a href={waLink()} data-booking class="link-soft mt-4">
+            Reservar con el equipo <Icon name="arrow" size={16} />
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

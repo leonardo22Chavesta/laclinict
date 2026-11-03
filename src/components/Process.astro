@@ -1,0 +1,34 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+const steps: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'calendar', title: 'Reservas tu cita', text: 'Por WhatsApp o desde aquí. Te confirmamos fecha y hora en pocos minutos.' },
+  { icon: 'stethoscope', title: 'Te escuchamos', text: 'Conversamos sobre lo que deseas y evaluamos tu piel con calma.' },
+  { icon: 'flask', title: 'Tu plan a medida', text: 'Te explicamos el tratamiento ideal, las sesiones y la inversión, con total claridad.' },
+  { icon: 'spark', title: 'Te acompañamos', text: 'Cuidamos de ti en cada sesión y seguimos tu evolución hasta el resultado.' },
+];
+---
+
+<section id="proceso" aria-labelledby="proceso-title" class="py-24 sm:py-32">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow">Tu experiencia</p>
+      <h2 id="proceso-title" class="mt-5 text-5xl sm:text-6xl">Así te <em>cuidamos</em></h2>
+    </div>
+
+    <ol class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      {
+        steps.map((s, i) => (
+          <li class="rounded-2xl border border-sage-100 bg-white p-7 sm:p-8">
+            <div class="flex items-center justify-between">
+              <Icon name={s.icon} size={30} class="text-sage-800" />
+              <span class="font-display text-4xl italic text-sage-700">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h3 class="mt-8 text-3xl">{s.title}</h3>
+            <p class="mt-2 text-[15px] text-sage-700">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

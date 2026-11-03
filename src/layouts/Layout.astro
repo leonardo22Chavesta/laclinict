@@ -1,0 +1,100 @@
+---
+import '@/styles/global.css';
+import { site } from '@/data/site';
+import { faqs } from '@/data/faq';
+import { categories } from '@/data/services';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL('/og-logo.png', Astro.site ?? site.url).href;
+
+const clinicSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalClinic', 'BeautySalon'],
+  '@id': `${site.url}/#clinic`,
+  name: `${site.name} · ${site.tagline}`,
+  url: site.url,
+  image: ogImage,
+  logo: ogImage,
+  telephone: site.phoneE164,
+  email: site.email,
+  priceRange: '$$',
+  medicalSpecialty: ['Dermatology', 'PlasticSurgery'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    addressLocality: site.district,
+    addressRegion: site.city,
+    postalCode: site.postalCode,
+    addressCountry: site.country,
+  },
+  areaServed: { '@type': 'City', name: site.city },
+  openingHours: site.hours.map((h) => h.schema),
+  sameAs: Object.values(site.socials),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Tratamientos de medicina estética',
+    itemListElement: categories.map((c) => ({
+      '@type': 'OfferCatalog',
+      name: c.title,
+      itemListElement: c.services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'MedicalProcedure', name: s.name, description: s.benefit },
+      })),
+    })),
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#3b473a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="geo.placename" content={site.city} />
+    <meta name="geo.region" content={site.country} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(clinicSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >Saltar al contenido</a
+    >
+    <slot />
+  </body>
+</html>

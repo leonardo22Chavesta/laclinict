@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '@/assets/img/logo-white.png';
+import Icon from './Icon.astro';
+import { categories } from '@/data/services';
+import { nav, site } from '@/data/site';
+
+const year = new Date().getFullYear();
+const featured = categories.flatMap((c) => c.services.slice(0, 2));
+---
+
+<footer class="mt-10 bg-sage-900 text-sage-100 sm:mt-16">
+  <div class="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <Image src={logoWhite} alt="LaClinic Estética avanzada" width={180} height={59} class="h-12 w-auto" />
+      <p class="mt-6 max-w-xs text-[15px] text-sage-200">
+        Clínica de medicina estética en {site.city}. Rejuvenecimiento facial, tratamientos corporales, láser y
+        cuidado de la piel con criterio médico.
+      </p>
+      <ul class="mt-6 flex gap-2">
+        {
+          (['instagram', 'facebook', 'tiktok'] as const).map((s) => (
+            <li>
+              <a
+                href={site.socials[s]}
+                target="_blank"
+                rel="noopener"
+                aria-label={`LaClinic en ${s}`}
+                class="grid h-11 w-11 place-items-center rounded-lg border border-sage-200/30 text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink"
+              >
+                <Icon name={s} size={20} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav aria-label="Tratamientos destacados" class="lg:col-span-3 lg:col-start-6">
+      <p class="font-display text-2xl text-paper">Tratamientos</p>
+      <ul class="mt-5 grid gap-2.5 text-[15px]">
+        {featured.map((s) => <li><a href="#tratamientos" class="text-sage-200 hover:text-paper">{s.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Secciones" class="lg:col-span-2">
+      <p class="font-display text-2xl text-paper">LaClinic</p>
+      <ul class="mt-5 grid gap-2.5 text-[15px]">
+        {nav.map((n) => <li><a href={n.href} class="text-sage-200 hover:text-paper">{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <p class="font-display text-2xl text-paper">Contacto</p>
+      <ul class="mt-5 grid gap-2.5 text-[15px] text-sage-200">
+        <li>{site.address}</li>
+        <li><a href={`tel:${site.phoneE164}`} class="hover:text-paper">{site.phoneDisplay}</a></li>
+        <li><a href={`mailto:${site.email}`} class="hover:text-paper">{site.email}</a></li>
+        {site.hours.map((h) => <li>{h.days}: {h.time}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-sage-200/20">
+    <div class="container-x flex flex-col gap-3 py-6 text-[13px] text-sage-200 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name} · {site.tagline}. Todos los derechos reservados.</p>
+      <p>Dirección médica: {site.medicalDirector.name} · {site.medicalDirector.license}</p>
+    </div>
+  </div>
+</footer>
+
+<a
+  href={`https://wa.me/${site.whatsapp}`}
+  target="_blank"
+  rel="noopener"
+  aria-label="Escríbenos por WhatsApp"
+  class="fixed bottom-4 right-4 z-40 grid h-14 w-14 place-items-center rounded-2xl bg-sage-800 text-white shadow-[0_8px_24px_-8px_rgba(30,36,31,0.35)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-ink sm:bottom-6 sm:right-6"
+>
+  <Icon name="whatsapp" size={28} stroke={1.4} />
+</a>

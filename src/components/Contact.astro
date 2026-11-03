@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '@/data/site';
+---
+
+<section id="contacto" aria-labelledby="contacto-title" class="py-10 sm:py-16">
+  <div class="container-x">
+    <div class="relative overflow-hidden rounded-3xl bg-blush-300 px-6 py-14 sm:px-12 sm:py-16 lg:px-16">
+      <div aria-hidden="true" class="diamond -right-24 -top-24 h-80 w-80 bg-blush-100! opacity-60"></div>
+
+      <div class="relative grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <p class="eyebrow text-ink! before:bg-sage-800!">Visítanos</p>
+          <h2 id="contacto-title" class="mt-5 text-5xl sm:text-6xl">
+            Tu momento <em class="text-sage-800!">empieza aquí</em>
+          </h2>
+          <p class="mt-6 max-w-lg text-lg">
+            Te esperamos en LaClinic {site.district}, {site.city}: un espacio tranquilo pensado para que te sientas
+            cómoda desde que llegas.
+          </p>
+          <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href={waLink()} data-booking class="btn btn-primary">Reservar cita <Icon name="arrow" size={18} /></a>
+            <a href={`tel:${site.phoneE164}`} class="btn btn-outline border-ink/40! bg-paper/30">
+              <Icon name="phone" size={18} /> {site.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        <address class="not-italic lg:col-span-5 lg:col-start-8">
+          <dl class="grid gap-3">
+            <div class="flex gap-4 rounded-2xl bg-paper/80 p-5 sm:p-6">
+              <Icon name="pin" size={24} class="mt-0.5 shrink-0 text-sage-800" />
+              <div>
+                <dt class="text-[13px] text-sage-700">Dirección</dt>
+                <dd class="mt-0.5 text-lg">{site.address}</dd>
+                <dd class="mt-2">
+                  <a href={site.mapsUrl} target="_blank" rel="noopener" class="link-soft">Cómo llegar</a>
+                </dd>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-2xl bg-paper/80 p-5 sm:p-6">
+              <Icon name="clock" size={24} class="mt-0.5 shrink-0 text-sage-800" />
+              <div>
+                <dt class="text-[13px] text-sage-700">Horario</dt>
+                {site.hours.map((h) => <dd class="mt-0.5 text-lg">{h.days}: {h.time}</dd>)}
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-2xl bg-paper/80 p-5 sm:p-6">
+              <Icon name="whatsapp" size={24} class="mt-0.5 shrink-0 text-sage-800" />
+              <div>
+                <dt class="text-[13px] text-sage-700">WhatsApp y correo</dt>
+                <dd class="mt-0.5 text-lg">
+                  <a href={waLink()} target="_blank" rel="noopener" class="hover:underline">{site.phoneDisplay}</a>
+                </dd>
+                <dd><a href={`mailto:${site.email}`} class="hover:underline">{site.email}</a></dd>
+              </div>
+            </div>
+          </dl>
+        </address>
+      </div>
+    </div>
+  </div>
+</section>

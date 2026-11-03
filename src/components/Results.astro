@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import tatoo from '@/assets/img/antes-tatoo.jpg';
+import rosacea from '@/assets/img/antes-rosia.jpg';
+import abdomen from '@/assets/img/antes-abdomen.jpg';
+
+const cases = [
+  {
+    img: abdomen,
+    treatment: 'Teslaformer',
+    title: 'Abdomen tonificado',
+    text: 'Estimulación electromagnética para recuperar tono y definición, sin cirugía.',
+    alt: 'Antes y después de tonificación abdominal con Teslaformer en LaClinic',
+  },
+  {
+    img: rosacea,
+    treatment: 'Textura y poros',
+    title: 'Piel más uniforme',
+    text: 'Protocolo combinado para afinar poros, mejorar textura y suavizar huellas de acné.',
+    alt: 'Antes y después de tratamiento de textura y poros en LaClinic',
+  },
+  {
+    img: tatoo,
+    treatment: 'Láser',
+    title: 'Adiós al tatuaje',
+    text: 'Fragmentación progresiva del pigmento, cuidando siempre la piel.',
+    alt: 'Antes y después de eliminación de tatuaje con láser en LaClinic',
+  },
+];
+---
+
+<section id="resultados" aria-labelledby="resultados-title" class="py-24 sm:py-32">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow">Resultados</p>
+      <h2 id="resultados-title" class="mt-5 text-5xl sm:text-6xl">
+        Cambios reales, <em>tu esencia intacta</em>
+      </h2>
+      <!-- TODO: confirmar que los casos cuentan con consentimiento firmado del paciente para su publicación -->
+      <p class="mt-6 text-lg text-sage-700">
+        Algunos de los casos que hemos acompañado en LaClinic. Cada piel responde a su manera; en tu cita te
+        contamos qué esperar en tu caso.
+      </p>
+    </div>
+
+    <ul class="mt-16 grid gap-10 md:grid-cols-3 md:gap-6 lg:gap-8">
+      {
+        cases.map((c) => (
+          <li>
+            <figure>
+              <div class="overflow-hidden rounded-2xl bg-blush-100">
+                <Image
+                  src={c.img}
+                  alt={c.alt}
+                  widths={[420, 640, 860]}
+                  sizes="(min-width:768px) 33vw, 100vw"
+                  class="aspect-square w-full object-cover"
+                />
+              </div>
+              <figcaption class="mt-6 px-1">
+                <p class="text-[13px] font-medium tracking-[0.08em] text-sage-700">{c.treatment}</p>
+                <h3 class="mt-1.5 text-3xl">{c.title}</h3>
+                <p class="mt-2 text-[15px] text-sage-700">{c.text}</p>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
