@@ -2,67 +2,70 @@
 import { Image } from 'astro:assets';
 import logoWhite from '@/assets/img/logo-white.png';
 import Icon from './Icon.astro';
-import { categories } from '@/data/services';
 import { nav, site } from '@/data/site';
 
 const year = new Date().getFullYear();
-const featured = categories.flatMap((c) => c.services.slice(0, 2));
 ---
 
-<footer class="mt-10 bg-ink text-graphite-200 sm:mt-16">
-  <div class="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
-    <div class="lg:col-span-4">
-      <Image src={logoWhite} alt="LaClinic Estética avanzada" width={180} height={59} class="h-12 w-auto" />
-      <p class="mt-6 max-w-xs text-[15px] text-graphite-200">
-        Clínica de medicina estética en {site.city}. Rejuvenecimiento facial, tratamientos corporales, láser y
-        cuidado de la piel con criterio médico.
-      </p>
-      <ul class="mt-6 flex gap-2">
-        {
-          (['instagram', 'facebook', 'tiktok'] as const).map((s) => (
-            <li>
-              <a
-                href={site.socials[s]}
-                target="_blank"
-                rel="noopener"
-                aria-label={`LaClinic en ${s}`}
-                class="grid h-11 w-11 place-items-center rounded-lg border border-graphite-200/30 text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink"
-              >
-                <Icon name={s} size={20} />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+<footer class="bg-ink text-[14px] leading-relaxed text-graphite-200">
+  <div class="container-x max-w-6xl py-14 sm:py-16">
+    <div class="grid gap-10 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-[1.3fr_1fr_1fr_0.9fr]">
+      <!-- Marca -->
+      <div>
+        <Image src={logoWhite} alt="LaClinic Estética avanzada" width={170} height={56} class="mx-auto h-12 w-auto sm:mx-0" />
+        <p class="mx-auto mt-5 max-w-xs text-graphite-200 sm:mx-0">
+          Medicina estética facial y corporal en {site.city}, siempre con criterio médico.
+        </p>
+        <ul class="mt-6 flex justify-center gap-2.5 sm:justify-start">
+          {
+            (['instagram', 'facebook', 'tiktok'] as const).map((s) => (
+              <li>
+                <a
+                  href={site.socials[s]}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`LaClinic en ${s}`}
+                  class="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-blush-300 hover:bg-blush-300 hover:text-ink"
+                >
+                  <Icon name={s} size={18} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-    <nav aria-label="Tratamientos destacados" class="lg:col-span-3 lg:col-start-6">
-      <p class="font-display text-2xl text-paper">Tratamientos</p>
-      <ul class="mt-5 grid gap-2.5 text-[15px]">
-        {featured.map((s) => <li><a href="#tratamientos" class="text-graphite-200 hover:text-paper">{s.name}</a></li>)}
-      </ul>
-    </nav>
+      <!-- Contacto -->
+      <div>
+        <p class="font-montserrat text-[12px] font-semibold uppercase tracking-[0.2em] text-blush-300">Contacto</p>
+        <ul class="mt-4 grid gap-2.5">
+          <li><a href={`tel:${site.phoneE164}`} class="inline-flex items-center gap-2.5 hover:text-white"><Icon name="phone" size={16} />{site.phoneDisplay}</a></li>
+          <li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 hover:text-white"><Icon name="whatsapp" size={16} />WhatsApp</a></li>
+          <li><a href={`mailto:${site.email}`} class="inline-flex items-center gap-2.5 hover:text-white"><Icon name="mail" size={16} />{site.email}</a></li>
+        </ul>
+      </div>
 
-    <nav aria-label="Secciones" class="lg:col-span-2">
-      <p class="font-display text-2xl text-paper">LaClinic</p>
-      <ul class="mt-5 grid gap-2.5 text-[15px]">
-        {nav.map((n) => <li><a href={n.href} class="text-graphite-200 hover:text-paper">{n.label}</a></li>)}
-      </ul>
-    </nav>
+      <!-- Visítanos -->
+      <div>
+        <p class="font-montserrat text-[12px] font-semibold uppercase tracking-[0.2em] text-blush-300">Visítanos</p>
+        <p class="mt-4">{site.address}</p>
+        <ul class="mt-3 grid gap-1">
+          {site.hours.map((h) => <li>{h.days}: <span class="text-white">{h.time}</span></li>)}
+        </ul>
+      </div>
 
-    <div class="lg:col-span-3">
-      <p class="font-display text-2xl text-paper">Contacto</p>
-      <ul class="mt-5 grid gap-2.5 text-[15px] text-graphite-200">
-        <li>{site.address}</li>
-        <li><a href={`tel:${site.phoneE164}`} class="hover:text-paper">{site.phoneDisplay}</a></li>
-        <li><a href={`mailto:${site.email}`} class="hover:text-paper">{site.email}</a></li>
-        {site.hours.map((h) => <li>{h.days}: {h.time}</li>)}
-      </ul>
+      <!-- Enlaces -->
+      <nav aria-label="Enlaces">
+        <p class="font-montserrat text-[12px] font-semibold uppercase tracking-[0.2em] text-blush-300">Enlaces</p>
+        <ul class="mt-4 grid gap-2">
+          {nav.map((n) => <li><a href={n.href} class="transition-colors hover:text-white">{n.label}</a></li>)}
+        </ul>
+      </nav>
     </div>
   </div>
 
-  <div class="border-t border-graphite-200/20">
-    <div class="container-x flex flex-col gap-3 py-6 text-[13px] text-graphite-200 sm:flex-row sm:items-center sm:justify-between">
+  <div class="border-t border-white/10">
+    <div class="container-x flex max-w-6xl flex-col items-center gap-1.5 py-6 text-center text-[12px] text-graphite-500 sm:flex-row sm:justify-between sm:text-left">
       <p>© {year} {site.name} · {site.tagline}. Todos los derechos reservados.</p>
       <p>Dirección médica: {site.medicalDirector.name} · {site.medicalDirector.license}</p>
     </div>
@@ -74,7 +77,7 @@ const featured = categories.flatMap((c) => c.services.slice(0, 2));
   target="_blank"
   rel="noopener"
   aria-label="Escríbenos por WhatsApp"
-  class="fixed bottom-4 right-4 z-40 grid h-14 w-14 place-items-center rounded-2xl bg-graphite-800 text-white shadow-[0_8px_24px_-8px_rgba(30,36,31,0.35)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-ink sm:bottom-6 sm:right-6"
+  class="fixed bottom-4 right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_6px_18px_-6px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
 >
   <Icon name="whatsapp" size={28} stroke={1.4} />
 </a>

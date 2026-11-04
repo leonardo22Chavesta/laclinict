@@ -1,0 +1,26 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import PageTitle from '@/components/PageTitle.astro';
+import Contact from '@/components/Contact.astro';
+import Faq from '@/components/Faq.astro';
+import Footer from '@/components/Footer.astro';
+import BookingModal from '@/components/islands/BookingModal';
+import { categories } from '@/data/services';
+import { site } from '@/data/site';
+
+const title = `Contacto y Preguntas Frecuentes · LaClinic ${site.city}`;
+const description = `Dirección, horario, WhatsApp y respuestas a las preguntas más comunes sobre los tratamientos de LaClinic en ${site.city}.`;
+const bookingGroups = categories.map((c) => ({ label: c.label, options: c.services.map((s) => s.name) }));
+---
+
+<Layout title={title} description={description} faq>
+  <Header />
+  <main id="contenido">
+    <PageTitle title="Contacto" text={`Escríbenos o visítanos en ${site.district}, ${site.city}.`} />
+    <Contact />
+    <Faq />
+  </main>
+  <Footer />
+  <BookingModal client:idle whatsapp={site.whatsapp} groups={bookingGroups} />
+</Layout>

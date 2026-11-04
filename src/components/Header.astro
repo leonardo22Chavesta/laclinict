@@ -11,16 +11,7 @@ const searchItems = categories.flatMap((c) => c.services.map((s) => ({ slug: s.s
 const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información sobre un tratamiento.');
 ---
 
-<!-- Franja superior: promo activa (estilo afiche) -->
-<div class="bg-blush-300 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
-  <div class="container-x flex h-9 items-center justify-center gap-3 text-center">
-    <span class="hidden sm:inline">Evaluación médica personalizada</span>
-    <span class="hidden h-1 w-1 rounded-full bg-ink sm:block" aria-hidden="true"></span>
-    <a href="#promociones" class="underline-offset-4 hover:underline">Ver promociones del mes →</a>
-  </div>
-</div>
-
-<header class="sticky top-0 z-50 border-b border-graphite-100 bg-paper/95 backdrop-blur-md">
+<header class="sticky top-0 z-50 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)]">
   <div class="container-x flex h-[76px] items-center justify-between gap-6 xl:h-[112px]">
     <a href="/" class="shrink-0" aria-label="LaClinic · Estética avanzada — Inicio">
       <Image src={logo} alt="LaClinic Estética avanzada" width={156} height={51} loading="eager" class="h-[44px] w-auto xl:h-[54px]" />
@@ -29,11 +20,8 @@ const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información so
     <div class="hidden flex-1 flex-col items-end gap-3 xl:flex">
       <!-- Fila 1: acciones rápidas -->
       <div class="flex items-center gap-3">
-        <a href={`tel:${site.phoneE164}`} class="mr-2 flex items-center gap-2 text-[13px] text-graphite-700 hover:text-ink">
-          <Icon name="phone" size={15} />{site.phoneDisplay}
-        </a>
-        <a href={callMe} data-booking class="btn btn-primary !px-6 !py-2.5 !text-[12px]">¡Te llamamos!</a>
-        <form role="search" class="header-search relative" action="#tratamientos">
+        <a href={callMe} data-booking class="inline-flex h-10 items-center rounded-lg bg-ink px-12 text-[14px] text-white transition-colors hover:bg-graphite-700">¡Te llamamos!</a>
+        <form role="search" class="header-search relative" action="/tratamientos">
           <label for="buscar" class="sr-only">Buscar tratamiento</label>
           <svg class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-graphite-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
           <input
@@ -42,7 +30,7 @@ const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información so
             list="lista-tratamientos"
             placeholder="¿Qué tratamiento buscas?"
             autocomplete="off"
-            class="h-10 w-72 rounded-full border border-graphite-200 bg-white pl-11 pr-4 text-[14px] text-ink placeholder:text-graphite-500 focus:border-graphite-700 focus:outline-none"
+            class="h-11 w-[17.5rem] rounded-full border border-ink/70 bg-white pl-11 pr-4 text-[14px] text-ink placeholder:text-graphite-500 focus:border-graphite-700 focus:outline-none"
           />
           <datalist id="lista-tratamientos">
             {searchItems.map((s) => <option value={s.name}>{s.cat}</option>)}
@@ -52,11 +40,11 @@ const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información so
 
       <!-- Fila 2: menú por categorías -->
       <nav aria-label="Principal">
-        <ul class="flex items-center gap-8 text-[14px] font-medium">
+        <ul class="flex items-center gap-9 text-[15px]">
           {
             nav.map((item) => (
               <li>
-                <a href={item.href} class="relative py-2 text-ink/80 transition-colors hover:text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-graphite-800 after:transition-transform hover:after:scale-x-100">
+                <a href={item.href} class="relative py-2 text-graphite-700 transition-colors hover:text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-graphite-800 after:transition-transform hover:after:scale-x-100">
                   {item.label}
                 </a>
               </li>
@@ -95,12 +83,13 @@ const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información so
         items.find(function (i) { return norm(i.name) === q; }) ||
         items.find(function (i) { return norm(i.name).indexOf(q) !== -1; }) ||
         items.find(function (i) { return norm(i.cat).indexOf(q) !== -1; });
-      if (!hit) {
-        location.hash = 'tratamientos';
-        return;
+      var target = hit ? hit.slug : 'tratamientos';
+      if (location.pathname.replace(/\/$/, '') === '/tratamientos') {
+        history.replaceState(null, '', location.pathname);
+        location.hash = target;
+      } else {
+        location.href = '/tratamientos#' + target;
       }
-      history.replaceState(null, '', location.pathname);
-      location.hash = hit.slug;
       input.value = '';
       input.blur();
     };

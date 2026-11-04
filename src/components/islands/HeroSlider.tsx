@@ -68,7 +68,7 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
       role="region"
       aria-roledescription="carrusel"
       aria-label="Campañas destacadas"
-      className="group/hero relative mx-auto max-w-[1720px] sm:px-4 sm:pt-4 lg:px-6"
+      className="group/hero relative mx-auto max-w-[1720px] lg:px-[3%]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -79,7 +79,7 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
       }}
     >
       <div
-        className="relative grid h-[min(80svh,660px)] touch-pan-y select-none overflow-hidden sm:rounded-2xl lg:h-[clamp(460px,calc(100svh-320px),640px)]"
+        className="relative grid h-[min(80svh,660px)] touch-pan-y select-none overflow-hidden lg:aspect-[2.86/1] lg:h-auto lg:max-h-[600px] lg:w-full"
         onPointerDown={(e) => {
           startX.current = e.clientX;
           moved.current = false;
@@ -140,26 +140,27 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
 
               {/* Texto del afiche */}
               <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-16 text-center text-ink sm:pb-20 lg:inset-y-0 lg:left-0 lg:right-auto lg:w-[52%] lg:justify-center lg:pb-0 lg:pl-[6%]">
-                <p className={`text-[11px] font-semibold uppercase tracking-[0.35em] text-graphite-700 transition-all delay-150 duration-700 sm:text-[13px] ${reveal}`}>
+                {/* Tipografía de afiche estilo Medi Esthetic: condensada, alta y fina */}
+                <p className={`font-poster text-[1.15rem] font-normal italic uppercase tracking-[0.02em] text-ink transition-all delay-150 duration-700 sm:text-[1.6rem] ${reveal}`}>
                   {s.kicker}
                 </p>
                 <p
-                  className={`mt-3 font-display text-[clamp(3.6rem,15vw,8.75rem)] font-medium uppercase leading-[0.85] tracking-[0.02em] transition-all delay-200 duration-700 ${reveal}`}
+                  className={`mt-3 font-poster text-[clamp(4.5rem,17vw,9.5rem)] font-light uppercase leading-[0.88] tracking-[0.01em] text-ink transition-all delay-200 duration-700 ${reveal}`}
                 >
                   {s.title}
                 </p>
                 <p
-                  className={`-mt-[0.32em] font-display text-[clamp(3rem,12vw,7rem)] font-semibold italic lowercase leading-[0.9] text-ink transition-all delay-300 duration-700 ${reveal}`}
+                  className={`poster-gradient font-poster text-[clamp(4.5rem,17vw,9.5rem)] font-light italic uppercase leading-[0.95] transition-all delay-300 duration-700 ${reveal}`}
                 >
                   {s.script}
                 </p>
                 <p
-                  className={`mt-6 bg-ink px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.28em] text-white transition-all delay-[400ms] duration-700 sm:px-7 sm:text-[15px] ${reveal}`}
+                  className={`mt-4 font-poster text-[1.2rem] font-normal italic tracking-[0.03em] text-graphite-800 transition-all delay-[400ms] duration-700 sm:text-[1.7rem] ${reveal}`}
                 >
                   {s.badge}
                 </p>
                 <p
-                  className={`mt-6 flex items-center gap-3 text-[13px] uppercase tracking-[0.2em] text-ink transition-all delay-500 duration-700 sm:text-[15px] ${reveal}`}
+                  className={`mt-5 flex items-center gap-3 font-poster text-[15px] uppercase tracking-[0.18em] text-ink transition-all delay-500 duration-700 sm:text-[18px] ${reveal}`}
                 >
                   Click <strong className="font-bold">aquí</strong> para ver más
                   <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" fill="currentColor"><path d="M0 0l16 9-16 9z" /></svg>

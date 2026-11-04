@@ -7,9 +7,11 @@ import { categories } from '@/data/services';
 interface Props {
   title: string;
   description: string;
+  /** Incluir el schema FAQPage (solo en la página que muestra las preguntas) */
+  faq?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, faq = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImage = new URL('/og-logo.png', Astro.site ?? site.url).href;
 
@@ -87,7 +89,7 @@ const faqSchema = {
     <meta name="geo.region" content={site.country} />
 
     <script type="application/ld+json" set:html={JSON.stringify(clinicSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    {faq && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   </head>
   <body>
     <a

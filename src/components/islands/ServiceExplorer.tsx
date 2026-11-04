@@ -124,7 +124,7 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
           className="pt-14"
         >
           <div className="mx-auto max-w-2xl text-center">
-            <h3 className="text-4xl sm:text-5xl">{c.title}</h3>
+            <h3 className="text-[1.6rem] sm:text-[1.9rem]">{c.title}</h3>
             <p className="mt-4 text-graphite-700">{c.intro}</p>
           </div>
 
@@ -175,7 +175,7 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
               }`}
             >
               <div>
-                <p className="eyebrow">Orientación médica</p>
+                
                 <p className="mt-4 max-w-md font-display text-3xl leading-tight">
                   ¿No sabes por dónde empezar? <em className="accent">Te orientamos</em> en tu primera cita.
                 </p>

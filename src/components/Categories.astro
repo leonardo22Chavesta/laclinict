@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import limpieza from '@/assets/img/modelos/limpieza.jpg';
+import perfil from '@/assets/img/modelos/perfil.jpg';
+import abdomen from '@/assets/img/modelos/abdomen.jpg';
+import laser from '@/assets/img/modelos/laser.jpg';
+
+// Las 4 puertas de entrada principales. Cada una abre su categoría en "Tratamientos".
+const cards = [
+  { title: 'Limpiezas Faciales', href: '/tratamientos#hydrafacial', img: limpieza, pos: 'object-[50%_25%]', alt: 'Modelo con piel limpia aplicándose crema facial' },
+  { title: 'Tratamientos Faciales', href: '/tratamientos#cat-facial', img: perfil, pos: 'object-[60%_25%]', alt: 'Perfil de modelo con piel firme y luminosa' },
+  { title: 'Tratamientos Corporales', href: '/tratamientos#cat-corporal', img: abdomen, pos: 'object-[50%_35%]', alt: 'Abdomen tonificado de modelo' },
+  { title: 'Depilación Láser', href: '/tratamientos#depilacion-laser', img: laser, pos: 'object-[62%_50%]', alt: 'Piernas suaves tras depilación láser' },
+];
+---
+
+<section aria-labelledby="categorias-title" class="bg-white py-14 sm:py-16">
+  <div class="container-x">
+    <h2 id="categorias-title" class="text-center text-[1.6rem] sm:text-[2rem]">
+      Tratamientos de Medicina Estética Facial y Corporal
+    </h2>
+
+    <ul class="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-1 lg:grid-cols-4">
+      {
+        cards.map((c) => (
+          <li>
+            <a href={c.href} class="group relative block aspect-[3/4.6] overflow-hidden bg-graphite-100">
+              <Image
+                src={c.img}
+                alt={c.alt}
+                widths={[300, 500, 700]}
+                sizes="(min-width:1024px) 25vw, 50vw"
+                class={`absolute inset-0 h-full w-full object-cover ${c.pos} transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]`}
+              />
+              <span class="absolute inset-x-0 bottom-[14%] grid h-[16%] place-items-center bg-ink/45 px-2 text-center font-display text-[1.05rem] text-white backdrop-blur-[1px] transition-colors group-hover:bg-ink/65 sm:text-[1.35rem]">
+                {c.title}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

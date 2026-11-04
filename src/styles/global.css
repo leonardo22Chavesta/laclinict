@@ -1,8 +1,14 @@
 @import "tailwindcss";
+/* Tipografía estilo Medi Esthetic (equivalentes libres):
+   Black Mango → Italiana · Proxima Nova → Figtree · Montserrat (igual) */
+@import "@fontsource/italiana";
+@import "@fontsource-variable/figtree";
 @import "@fontsource-variable/montserrat";
-@import "@fontsource-variable/montserrat/wght-italic.css";
-@import "@fontsource-variable/playfair-display";
-@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource/barlow-condensed/300.css";
+@import "@fontsource/barlow-condensed/300-italic.css";
+@import "@fontsource/barlow-condensed/400.css";
+@import "@fontsource/barlow-condensed/400-italic.css";
+@import "@fontsource/barlow-condensed/500.css";
 
 /* ------------------------------------------------------------------
    LaClinic · Design tokens (v3 — paleta de marca)
@@ -18,8 +24,11 @@
      blush-500   #e3a497 → solo decoración, nunca texto sobre blanco
    ------------------------------------------------------------------ */
 @theme {
-  --font-display: "Playfair Display Variable", "Playfair Display", ui-serif, Georgia, serif;
-  --font-sans: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Italiana", ui-serif, Georgia, serif;
+  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat: "Montserrat Variable", "Montserrat", ui-sans-serif, sans-serif;
+  /* Letra de los afiches del banner (como "ZAFFIRO LIFTING" de Medi Esthetic) */
+  --font-poster: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #1b1b1b;
   --color-paper: #ffffff;
@@ -62,22 +71,23 @@
   }
   body {
     @apply bg-paper font-sans text-ink antialiased;
-    font-size: 1rem;
+    font-size: 0.96875rem;
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.6;
   }
   h1, h2, h3, h4 {
     @apply font-display text-ink;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0;
     text-wrap: balance;
   }
-  /* Acento editorial: cursiva serif contrastada */
+  /* Medi Esthetic no usa acentos en cursiva: el <em> se ve igual que el título */
   h1 em, h2 em, h3 em, .accent {
-    @apply font-display text-graphite-700;
-    font-style: italic;
-    font-weight: 500;
+    @apply font-display;
+    font-style: normal;
+    font-weight: 400;
+    color: inherit;
   }
   strong { font-weight: 500; }
   p { text-wrap: pretty; }
@@ -106,10 +116,9 @@
     @apply block h-px w-8 bg-graphite-500;
   }
 
-  /* Botones: píldora, texto en mayúscula espaciada */
+  /* Botones rectos y sobrios, como los de Medi Esthetic */
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[13px] font-semibold uppercase transition-all duration-300;
-    letter-spacing: 0.12em;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-7 py-3 font-montserrat text-[13px] font-semibold transition-all duration-300;
   }
   .btn-primary { @apply bg-graphite-800 text-white hover:bg-graphite-900; }
   .btn-outline { @apply border border-graphite-800/60 text-ink hover:border-graphite-800 hover:bg-graphite-50; }
@@ -139,7 +148,13 @@
   }
 }
 
-/* Tipografía de afiche: sombra suave para que el texto "flote" sobre la foto */
-.poster-title {
-  text-shadow: 0 2px 24px rgba(35, 26, 20, 0.28);
+
+/* Segunda palabra del afiche: degradado vertical, como el dorado de los banners de referencia,
+   pero con la paleta de marca (negro → rosa oscuro). */
+.poster-gradient {
+  background: linear-gradient(180deg, #1b1b1b 0%, #6e4b44 55%, #b9887d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-inline: 0.06em; /* evita que la cursiva se recorte */
 }

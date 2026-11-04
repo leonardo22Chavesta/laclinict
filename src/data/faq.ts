@@ -27,6 +27,6 @@ export const faqs: Faq[] = [
   },
   {
     q: '¿Tienen opciones de pago o paquetes?',
-    a: 'Sí. Contamos con paquetes por sesiones y promociones mensuales. Escríbenos por WhatsApp y te enviamos las opciones vigentes para el tratamiento que te interesa.',
+    a: 'Sí. Contamos con paquetes por sesiones. Escríbenos por WhatsApp y te enviamos las opciones para el tratamiento que te interesa.',
   },
 ];
