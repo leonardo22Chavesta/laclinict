@@ -20,7 +20,7 @@ export default function FaqAccordion({ items }: Props) {
           <div
             key={item.q}
             className={`rounded-2xl border transition-colors duration-300 ${
-              isOpen ? 'border-sage-200 bg-white' : 'border-sage-100 bg-white/60 hover:bg-white'
+              isOpen ? 'border-graphite-200 bg-white' : 'border-graphite-100 bg-white/60 hover:bg-white'
             }`}
           >
             <h3 className="m-0 font-sans text-base">
@@ -35,7 +35,7 @@ export default function FaqAccordion({ items }: Props) {
                 <span className="flex-1 font-display text-2xl leading-snug text-ink">{item.q}</span>
                 <span
                   className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-all duration-300 ${
-                    isOpen ? 'rotate-45 bg-sage-800 text-white' : 'bg-sage-50 text-ink'
+                    isOpen ? 'rotate-45 bg-graphite-800 text-white' : 'bg-graphite-50 text-ink'
                   }`}
                 >
                   <IconPlus size={18} />
@@ -52,7 +52,7 @@ export default function FaqAccordion({ items }: Props) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="max-w-2xl px-6 pb-6 text-sage-700 sm:px-7">{item.a}</p>
+                <p className="max-w-2xl px-6 pb-6 text-graphite-700 sm:px-7">{item.a}</p>
               </div>
             </div>
           </div>

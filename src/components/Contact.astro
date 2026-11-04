@@ -5,14 +5,14 @@ import { site, waLink } from '@/data/site';
 
 <section id="contacto" aria-labelledby="contacto-title" class="py-10 sm:py-16">
   <div class="container-x">
-    <div class="relative overflow-hidden rounded-3xl bg-blush-300 px-6 py-14 sm:px-12 sm:py-16 lg:px-16">
+    <div class="relative overflow-hidden rounded-3xl bg-blush-100 px-6 py-14 sm:px-12 sm:py-16 lg:px-16">
       <div aria-hidden="true" class="diamond -right-24 -top-24 h-80 w-80 bg-blush-100! opacity-60"></div>
 
       <div class="relative grid gap-12 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-6">
-          <p class="eyebrow text-ink! before:bg-sage-800!">Visítanos</p>
+          <p class="eyebrow text-ink! before:bg-graphite-800!">Visítanos</p>
           <h2 id="contacto-title" class="mt-5 text-5xl sm:text-6xl">
-            Tu momento <em class="text-sage-800!">empieza aquí</em>
+            Tu momento <em class="text-graphite-800!">empieza aquí</em>
           </h2>
           <p class="mt-6 max-w-lg text-lg">
             Te esperamos en LaClinic {site.district}, {site.city}: un espacio tranquilo pensado para que te sientas
@@ -29,9 +29,9 @@ import { site, waLink } from '@/data/site';
         <address class="not-italic lg:col-span-5 lg:col-start-8">
           <dl class="grid gap-3">
             <div class="flex gap-4 rounded-2xl bg-paper/80 p-5 sm:p-6">
-              <Icon name="pin" size={24} class="mt-0.5 shrink-0 text-sage-800" />
+              <Icon name="pin" size={24} class="mt-0.5 shrink-0 text-graphite-800" />
               <div>
-                <dt class="text-[13px] text-sage-700">Dirección</dt>
+                <dt class="text-[13px] text-graphite-700">Dirección</dt>
                 <dd class="mt-0.5 text-lg">{site.address}</dd>
                 <dd class="mt-2">
                   <a href={site.mapsUrl} target="_blank" rel="noopener" class="link-soft">Cómo llegar</a>
@@ -39,16 +39,16 @@ import { site, waLink } from '@/data/site';
               </div>
             </div>
             <div class="flex gap-4 rounded-2xl bg-paper/80 p-5 sm:p-6">
-              <Icon name="clock" size={24} class="mt-0.5 shrink-0 text-sage-800" />
+              <Icon name="clock" size={24} class="mt-0.5 shrink-0 text-graphite-800" />
               <div>
-                <dt class="text-[13px] text-sage-700">Horario</dt>
+                <dt class="text-[13px] text-graphite-700">Horario</dt>
                 {site.hours.map((h) => <dd class="mt-0.5 text-lg">{h.days}: {h.time}</dd>)}
               </div>
             </div>
             <div class="flex gap-4 rounded-2xl bg-paper/80 p-5 sm:p-6">
-              <Icon name="whatsapp" size={24} class="mt-0.5 shrink-0 text-sage-800" />
+              <Icon name="whatsapp" size={24} class="mt-0.5 shrink-0 text-graphite-800" />
               <div>
-                <dt class="text-[13px] text-sage-700">WhatsApp y correo</dt>
+                <dt class="text-[13px] text-graphite-700">WhatsApp y correo</dt>
                 <dd class="mt-0.5 text-lg">
                   <a href={waLink()} target="_blank" rel="noopener" class="hover:underline">{site.phoneDisplay}</a>
                 </dd>

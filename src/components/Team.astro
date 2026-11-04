@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import dra from '@/assets/img/dranaty.jpg';
-import team from '@/assets/img/whyus-natyfran.jpg';
 import { site, waLink } from '@/data/site';
 
 const values = [
@@ -26,8 +25,8 @@ const values = [
         />
         <div class="absolute -bottom-8 left-6 rounded-xl bg-paper px-5 py-4 shadow-[0_8px_30px_-12px_rgba(30,36,31,0.18)] sm:-left-8">
           <p class="font-display text-2xl leading-tight">{site.medicalDirector.name}</p>
-          <p class="mt-0.5 text-[13px] text-sage-700">{site.medicalDirector.role}</p>
-          <p class="text-[13px] text-sage-700">{site.medicalDirector.license}</p>
+          <p class="mt-0.5 text-[13px] text-graphite-700">{site.medicalDirector.role}</p>
+          <p class="text-[13px] text-graphite-700">{site.medicalDirector.license}</p>
         </div>
       </div>
     </div>
@@ -37,7 +36,7 @@ const values = [
       <h2 id="equipo-title" class="mt-5 text-5xl sm:text-6xl">
         Medicina estética <em>con alma</em>
       </h2>
-      <p class="mt-6 text-lg text-sage-800">
+      <p class="mt-6 text-lg text-graphite-800">
         LaClinic nació del deseo de ofrecer una estética honesta y cercana. Nuestro equipo médico combina rigor
         clínico con una mirada sensible: cada rostro es único y merece un plan hecho a su medida.
       </p>
@@ -45,26 +44,25 @@ const values = [
       <dl class="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
         {
           values.map((v) => (
-            <div class="border-t border-sage-200 pt-5">
+            <div class="border-t border-graphite-200 pt-5">
               <dt class="font-display text-2xl">{v.title}</dt>
-              <dd class="mt-1 text-[15px] text-sage-700">{v.text}</dd>
+              <dd class="mt-1 text-[15px] text-graphite-700">{v.text}</dd>
             </div>
           ))
         }
       </dl>
 
-      <figure class="mt-12 grid gap-5 rounded-2xl bg-paper p-3 sm:grid-cols-[1.1fr_1fr] sm:items-center">
-        <Image src={team} alt="Equipo médico de LaClinic" widths={[400, 600, 810]} sizes="(min-width:640px) 320px, 100vw" class="w-full rounded-xl object-cover" />
-        <figcaption class="px-3 pb-3 sm:px-2 sm:pb-0">
+      <div class="mt-12 flex flex-col gap-5 rounded-2xl bg-blush-300 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
           <p class="font-display text-3xl">¿Conversamos?</p>
-          <p class="mt-2 text-[15px] text-sage-700">
+          <p class="mt-2 text-[15px] text-graphite-800">
             Cuéntanos qué te gustaría mejorar. La primera conversación es para escucharte.
           </p>
-          <a href={waLink()} data-booking class="link-soft mt-4">
-            Reservar con el equipo <Icon name="arrow" size={16} />
-          </a>
-        </figcaption>
-      </figure>
+        </div>
+        <a href={waLink()} data-booking class="btn btn-primary shrink-0 self-start sm:self-auto">
+          Reservar con el equipo <Icon name="arrow" size={16} />
+        </a>
+      </div>
     </div>
   </div>
 </section>

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import limpieza from '@/assets/img/modelos/limpieza.jpg';
+import rostro from '@/assets/img/modelos/rostro.jpg';
+import perfil from '@/assets/img/modelos/perfil.jpg';
+import piel from '@/assets/img/modelos/piel.jpg';
+import abdomen from '@/assets/img/modelos/abdomen.jpg';
+import laser from '@/assets/img/modelos/laser.jpg';
+import hombros from '@/assets/img/modelos/hombros.jpg';
+
+// Accesos directos: un toque y llegas al tratamiento.
+const items = [
+  { label: 'Limpiezas', href: '#hydrafacial', img: limpieza, pos: 'object-[50%_25%]' },
+  { label: 'Bótox', href: '#toxina-botulinica', img: rostro, pos: 'object-[50%_20%]' },
+  { label: 'Rejuvenecimiento', href: '#cat-facial', img: perfil, pos: 'object-[60%_20%]' },
+  { label: 'Vitaminas', href: '#nctf-vitaminas', img: hombros, pos: 'object-center' },
+  { label: 'Acné y manchas', href: '#cat-piel', img: piel, pos: 'object-[50%_30%]' },
+  { label: 'Corporales', href: '#cat-corporal', img: abdomen, pos: 'object-[50%_40%]' },
+  { label: 'Depilación láser', href: '#depilacion-laser', img: laser, pos: 'object-[65%_50%]' },
+];
+---
+
+<section aria-labelledby="quick-title" class="py-14 sm:py-16">
+  <div class="container-x">
+    <h2 id="quick-title" class="text-center font-sans text-[12px] font-semibold uppercase tracking-[0.3em] text-graphite-700">
+      ¿Qué quieres tratar hoy?
+    </h2>
+    <ul class="-mx-4 mt-8 flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:gap-7 lg:mx-0 lg:justify-between lg:overflow-visible lg:px-0">
+      {
+        items.map((it) => (
+          <li class="shrink-0 snap-start">
+            <a href={it.href} class="group flex w-[104px] flex-col items-center text-center sm:w-28">
+              <span class="block rounded-full p-[3px] ring-1 ring-graphite-200 transition-all duration-300 group-hover:ring-2 group-hover:ring-graphite-700">
+                <Image
+                  src={it.img}
+                  alt=""
+                  widths={[120, 240]}
+                  sizes="112px"
+                  class={`aspect-square w-[90px] rounded-full object-cover sm:w-[104px] ${it.pos} transition-transform duration-700 group-hover:scale-[1.04]`}
+                />
+              </span>
+              <span class="mt-3 text-[13px] font-medium leading-tight text-ink sm:text-[14px]">{it.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

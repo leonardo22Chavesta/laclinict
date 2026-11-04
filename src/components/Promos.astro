@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import limpieza from '@/assets/img/modelos/limpieza.jpg';
+import perfil from '@/assets/img/modelos/perfil.jpg';
+import abdomen from '@/assets/img/modelos/abdomen.jpg';
+import laser from '@/assets/img/modelos/laser.jpg';
+import hombros from '@/assets/img/modelos/hombros.jpg';
+import piel from '@/assets/img/modelos/piel.jpg';
+import { waLink } from '@/data/site';
+
+/*
+  Afiches de promociones del mes. Cada tarjeta = un flyer:
+  foto de modelo + palabra grande + recuadro. Edita `tag` para la promo vigente.
+*/
+const promos = [
+  { kicker: 'Hydrafacial', title: 'Limpiezas', script: 'premium', tag: 'Promo del mes', img: limpieza, pos: 'object-[50%_25%]', treatment: 'Hydrafacial' },
+  { kicker: 'HIFU · Hilos tensores', title: 'Lifting', script: 'sin cirugía', tag: 'Evaluación incluida', img: perfil, pos: 'object-[60%_25%]', treatment: 'HIFU · Lifting sin cirugía' },
+  { kicker: 'NCTF® · Vitaminas', title: 'Glow', script: 'pack', tag: 'Promo del mes', img: hombros, pos: 'object-center', treatment: 'NCTF® · Cóctel de vitaminas' },
+  { kicker: 'Lipo sin cirugía', title: 'Body', script: 'sculpt', tag: 'Paquete de sesiones', img: abdomen, pos: 'object-[50%_35%]', treatment: 'Lipo sin cirugía' },
+  { kicker: 'Depilación láser', title: 'Láser', script: 'total', tag: 'Promo del mes', img: laser, pos: 'object-[62%_50%]', treatment: 'Depilación láser' },
+  { kicker: 'Acné · Manchas', title: 'Piel', script: 'limpia', tag: 'Evaluación incluida', img: piel, pos: 'object-[50%_30%]', treatment: 'Tratamiento del acné' },
+];
+---
+
+<section id="promociones" aria-labelledby="promos-title" class="bg-white py-20 sm:py-28">
+  <div class="container-x">
+    <div class="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:items-end lg:text-left">
+      <div>
+        <p class="eyebrow">Solo este mes</p>
+        <h2 id="promos-title" class="mt-4 text-[2.6rem] leading-none sm:text-6xl">
+          Promociones <em>del mes</em>
+        </h2>
+      </div>
+      <a href={waLink('Hola LaClinic, quiero conocer las promociones del mes.')} data-booking class="btn btn-primary">
+        Consultar promociones
+      </a>
+    </div>
+
+    <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      {
+        promos.map((p) => (
+          <li>
+            <a
+              href={waLink(`Hola LaClinic, quiero la promoción de ${p.treatment}.`)}
+              data-booking
+              data-treatment={p.treatment}
+              class="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-graphite-800 sm:rounded-2xl"
+            >
+              <Image
+                src={p.img}
+                alt=""
+                widths={[360, 560, 760]}
+                sizes="(min-width:1024px) 33vw, 50vw"
+                class={`absolute inset-0 h-full w-full object-cover ${p.pos} transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]`}
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-graphite-900 sm:left-5 sm:top-5 sm:text-[11px]">
+                {p.tag}
+              </span>
+              <div class="absolute inset-x-0 bottom-0 p-4 text-center text-white sm:p-7">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/80 sm:text-[12px]">{p.kicker}</p>
+                <p class="poster-title mt-1 font-display text-[2.4rem] font-medium uppercase leading-[0.9] sm:text-6xl">{p.title}</p>
+                <p class="poster-title -mt-1 font-display text-[1.6rem] italic leading-none text-blush-100 sm:text-4xl">{p.script}</p>
+                <p class="mt-4 inline-flex items-center gap-2 border-b border-white/50 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors group-hover:border-white sm:text-[12px]">
+                  Lo quiero
+                  <svg width="10" height="12" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M0 0l16 9-16 9z" /></svg>
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

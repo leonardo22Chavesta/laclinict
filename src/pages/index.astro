@@ -3,7 +3,8 @@ import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Hero from '@/components/Hero.astro';
 import TrustBar from '@/components/TrustBar.astro';
-import Areas from '@/components/Areas.astro';
+import QuickAccess from '@/components/QuickAccess.astro';
+import Promos from '@/components/Promos.astro';
 import Services from '@/components/Services.astro';
 import ConsultCta from '@/components/ConsultCta.astro';
 import Results from '@/components/Results.astro';
@@ -27,7 +28,8 @@ const bookingGroups = categories.map((c) => ({ label: c.label, options: c.servic
   <main id="contenido">
     <Hero />
     <TrustBar />
-    <Areas />
+    <QuickAccess />
+    <Promos />
     <Services />
     <ConsultCta />
     <Results />

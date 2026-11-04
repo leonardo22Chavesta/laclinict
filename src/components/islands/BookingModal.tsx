@@ -51,8 +51,8 @@ export default function BookingModal({ whatsapp, groups }: Props) {
   };
 
   const field =
-    'mt-1.5 block w-full rounded-lg border border-sage-200 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-sage-700/70 focus:border-sage-800 focus:outline-none focus:ring-1 focus:ring-sage-800';
-  const label = 'block text-sm text-sage-800';
+    'mt-1.5 block w-full rounded-lg border border-graphite-200 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-graphite-700/70 focus:border-graphite-800 focus:outline-none focus:ring-1 focus:ring-graphite-800';
+  const label = 'block text-sm text-graphite-800';
 
   return (
     <dialog
@@ -61,18 +61,18 @@ export default function BookingModal({ whatsapp, groups }: Props) {
       onClick={(e) => e.target === ref.current && close()}
       className="m-auto w-[min(100%-2rem,560px)] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border-0 bg-paper p-0 shadow-[0_30px_80px_-20px_rgba(30,36,31,0.35)] text-ink backdrop:bg-ink/60 backdrop:backdrop-blur-[2px]"
     >
-      <div className="relative border-b border-sage-200 px-6 pb-5 pt-6 sm:px-8">
-        <p className="text-[13px] tracking-[0.08em] text-sage-700">Evaluación médica</p>
+      <div className="relative border-b border-graphite-200 px-6 pb-5 pt-6 sm:px-8">
+        <p className="text-[13px] tracking-[0.08em] text-graphite-700">Evaluación médica</p>
         <h2 id="booking-title" className="mt-1 font-display text-3xl sm:text-4xl">
           Agenda tu cita en LaClinic
         </h2>
-        <p className="mt-2 text-[15px] text-sage-700">
+        <p className="mt-2 text-[15px] text-graphite-700">
           Déjanos tus datos y te confirmamos el horario por WhatsApp en minutos.
         </p>
         <button
           type="button"
           onClick={close}
-          className="absolute right-4 top-4 rounded-lg p-2 text-ink hover:bg-sage-50"
+          className="absolute right-4 top-4 rounded-lg p-2 text-ink hover:bg-graphite-50"
           aria-label="Cerrar"
         >
           <IconClose />
@@ -82,7 +82,7 @@ export default function BookingModal({ whatsapp, groups }: Props) {
       {sent ? (
         <div className="px-6 py-10 text-center sm:px-8">
           <p className="font-display text-3xl">¡Gracias! Ya casi está.</p>
-          <p className="mx-auto mt-3 max-w-sm text-sage-700">
+          <p className="mx-auto mt-3 max-w-sm text-graphite-700">
             Abrimos WhatsApp con tu mensaje listo. Solo presiona <strong className="text-ink">enviar</strong> y
             nuestro equipo te responderá para confirmar tu cita.
           </p>
@@ -140,7 +140,7 @@ export default function BookingModal({ whatsapp, groups }: Props) {
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="bk-notes" className={label}>
-              Comentario <span className="text-sage-700">(opcional)</span>
+              Comentario <span className="text-graphite-700">(opcional)</span>
             </label>
             <textarea id="bk-notes" name="notes" rows={2} className={field} placeholder="Cuéntanos brevemente qué te preocupa" />
           </div>
@@ -148,7 +148,7 @@ export default function BookingModal({ whatsapp, groups }: Props) {
             <button type="submit" className="btn btn-primary w-full">
               <IconWhatsapp size={20} /> Confirmar por WhatsApp
             </button>
-            <p className="mt-3 text-center text-xs text-sage-700">
+            <p className="mt-3 text-center text-xs text-graphite-700">
               Tus datos se usan solo para gestionar tu cita. Sin spam.
             </p>
           </div>

@@ -39,15 +39,26 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const root = useRef<HTMLDivElement>(null);
 
-  // Enlaces profundos: #cat-<id> abre esa categoría (usado por la sección "Áreas")
+  // Enlaces profundos: #cat-<id> abre esa categoría (menú, accesos rápidos);
+  // #<slug> abre la categoría del tratamiento y lo enfoca (buscador del header).
   useEffect(() => {
     const sync = () => {
-      const m = location.hash.match(/^#cat-(.+)$/);
-      if (!m) return;
-      const i = categories.findIndex((c) => c.id === m[1]);
+      const hash = decodeURIComponent(location.hash.slice(1));
+      if (!hash) return;
+      const m = hash.match(/^cat-(.+)$/);
+      if (m) {
+        const i = categories.findIndex((c) => c.id === m[1]);
+        if (i < 0) return;
+        setActive(i);
+        root.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      const i = categories.findIndex((c) => c.services.some((s) => s.slug === hash));
       if (i < 0) return;
       setActive(i);
-      root.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      requestAnimationFrame(() =>
+        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+      );
     };
     sync();
     window.addEventListener('hashchange', sync);
@@ -92,11 +103,11 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => onKey(e, i)}
                 className={`shrink-0 rounded-lg px-5 py-2.5 text-[15px] transition-all duration-300 sm:px-7 ${
-                  sel ? 'bg-white text-ink shadow-[0_1px_3px_rgba(30,36,31,0.08)]' : 'text-sage-700 hover:text-ink'
+                  sel ? 'bg-white text-ink shadow-[0_1px_3px_rgba(30,36,31,0.08)]' : 'text-graphite-700 hover:text-ink'
                 }`}
               >
                 {c.label}
-                <span className="ml-1.5 text-[13px] text-sage-700">{c.services.length}</span>
+                <span className="ml-1.5 text-[13px] text-graphite-700">{c.services.length}</span>
               </button>
             );
           })}
@@ -114,14 +125,14 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
         >
           <div className="mx-auto max-w-2xl text-center">
             <h3 className="text-4xl sm:text-5xl">{c.title}</h3>
-            <p className="mt-4 text-sage-700">{c.intro}</p>
+            <p className="mt-4 text-graphite-700">{c.intro}</p>
           </div>
 
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {c.services.map((s) => (
               <li key={s.slug} id={s.slug} className="group">
-                <article className="grid h-full grid-cols-[96px_1fr] gap-4 rounded-2xl border border-sage-100 bg-white p-3 transition-colors duration-300 hover:border-sage-200 sm:flex sm:flex-col sm:gap-0">
-                  <div className="relative aspect-square self-start overflow-hidden rounded-xl bg-sage-100">
+                <article className="grid h-full grid-cols-[96px_1fr] gap-4 rounded-2xl border border-graphite-100 bg-white p-3 transition-colors duration-300 hover:border-graphite-200 sm:flex sm:flex-col sm:gap-0">
+                  <div className="relative aspect-square self-start overflow-hidden rounded-xl bg-graphite-100">
                     <img
                       src={s.img.src}
                       srcSet={s.img.srcset}
@@ -135,12 +146,12 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
                     />
                   </div>
                   <div className="flex flex-1 flex-col py-1 pr-2 sm:px-3 sm:pb-3 sm:pt-6">
-                    <p className="text-[13px] text-sage-700">{s.concern}</p>
+                    <p className="text-[13px] text-graphite-700">{s.concern}</p>
                     <h4 className="mt-1.5 text-2xl sm:text-[1.75rem]">{s.name}</h4>
-                    <p className="mt-2 flex-1 text-[15px] text-sage-700 sm:mt-3">{s.benefit}</p>
+                    <p className="mt-2 flex-1 text-[15px] text-graphite-700 sm:mt-3">{s.benefit}</p>
                     <ul className="mt-5 hidden flex-wrap gap-2 sm:flex" aria-label="Características">
                       {s.tags.map((t) => (
-                        <li key={t} className="rounded-md bg-sage-50 px-2.5 py-1 text-[13px] text-sage-800">
+                        <li key={t} className="rounded-md bg-graphite-50 px-2.5 py-1 text-[13px] text-graphite-800">
                           {t}
                         </li>
                       ))}

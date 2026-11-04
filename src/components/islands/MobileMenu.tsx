@@ -36,12 +36,12 @@ export default function MobileMenu({ items, phone, phoneHref, waHref, logoSrc }:
       aria-label="Menú principal"
       className="fixed inset-0 z-[70] flex h-dvh flex-col bg-paper"
     >
-      <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-sage-100 px-4 sm:px-6">
+      <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-graphite-100 px-4 sm:px-6">
         <img src={logoSrc} alt="LaClinic" width={134} height={44} className="h-[44px] w-auto" />
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-ink hover:bg-sage-50"
+          className="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-ink hover:bg-graphite-50"
           aria-label="Cerrar menú"
           autoFocus
         >
@@ -50,7 +50,7 @@ export default function MobileMenu({ items, phone, phoneHref, waHref, logoSrc }:
       </div>
 
       <nav className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
-        <ol className="divide-y divide-sage-100">
+        <ol className="divide-y divide-graphite-100">
           {items.map((item) => (
             <li key={item.href}>
               <a
@@ -62,14 +62,14 @@ export default function MobileMenu({ items, phone, phoneHref, waHref, logoSrc }:
                   <span className="h-1.5 w-1.5 rotate-45 bg-blush-500" aria-hidden="true" />
                   {item.label}
                 </span>
-                <IconArrow size={20} className="text-sage-700" />
+                <IconArrow size={20} className="text-graphite-700" />
               </a>
             </li>
           ))}
         </ol>
       </nav>
 
-      <div className="grid shrink-0 gap-3 border-t border-sage-100 bg-cream px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:px-6">
+      <div className="grid shrink-0 gap-3 border-t border-graphite-100 bg-cream px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:px-6">
         <a href={waHref} data-booking onClick={() => setOpen(false)} className="btn btn-primary w-full">
           Reservar cita
         </a>
@@ -85,7 +85,7 @@ export default function MobileMenu({ items, phone, phoneHref, waHref, logoSrc }:
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-ink hover:bg-sage-50"
+        className="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-ink hover:bg-graphite-50"
         aria-label="Abrir menú"
         aria-expanded={open}
         aria-controls="mobile-nav"

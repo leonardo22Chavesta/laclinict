@@ -2,74 +2,92 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import HeroSlider, { type Slide } from './islands/HeroSlider';
-import pielLuminosa from '@/assets/img/hero/piel-luminosa.jpg';
-import hidrofacial from '@/assets/img/hero/hidrofacial.jpg';
-import plasma from '@/assets/img/hero/plasma.jpg';
-import dra from '@/assets/img/dranaty.jpg';
-import { site, waLink } from '@/data/site';
+import rostro from '@/assets/img/modelos/rostro.jpg';
+import glow from '@/assets/img/modelos/glow.jpg';
+import laser from '@/assets/img/modelos/laser.jpg';
+import corporal from '@/assets/img/modelos/corporal.jpg';
+import labios from '@/assets/img/modelos/labios.jpg';
 
-type Raw = Omit<Slide, 'img' | 'ctaHref'> & { image: ImageMetadata };
+/*
+  Afiches de campaña. Para cambiar una campaña basta con editar este arreglo:
+  título grande + palabra en cursiva + recuadro, igual que un flyer de redes.
+  `href` apunta al tratamiento (el explorador lo abre y lo resalta).
+*/
+type Raw = Omit<Slide, 'img'> & { image: ImageMetadata };
 
 const raw: Raw[] = [
   {
-    id: 'nctf',
-    eyebrow: 'Biorrevitalización NCTF®',
-    title: 'Tu piel,',
-    accent: 'luminosa otra vez',
-    text: 'Ácido hialurónico y más de 50 activos que devuelven hidratación y brillo natural a tu rostro, sin tiempo de recuperación.',
-    cta: 'Reservar evaluación',
-    treatment: 'NCTF® · Cóctel de vitaminas',
-    tone: 'blush',
-    alt: 'Mujer con piel luminosa e hidratada tras tratamiento facial en LaClinic',
-    pos: '50% 28%',
-    image: pielLuminosa,
+    id: 'botox',
+    kicker: 'Toxina botulínica',
+    title: 'Bótox',
+    script: 'natural',
+    badge: 'Sin perder tu expresión',
+    href: '#toxina-botulinica',
+    alt: 'Modelo de piel uniforme y rostro relajado, resultado natural de toxina botulínica',
+    pos: '50% 30%',
+    posMobile: '50% 15%',
+    tone: '#f5d2ca',
+    image: rostro,
   },
   {
-    id: 'hydrafacial',
-    eyebrow: 'Hydrafacial',
-    title: 'Limpieza profunda,',
-    accent: 'piel radiante',
-    text: 'Limpia, exfolia e hidrata en una sola sesión. Ideal antes de un evento o como tu ritual de cuidado mensual.',
-    cta: 'Reservar Hydrafacial',
-    treatment: 'Hydrafacial',
-    tone: 'sage',
-    alt: 'Paciente recibiendo tratamiento Hydrafacial en LaClinic',
-    pos: '35% 45%',
-    image: hidrofacial,
+    id: 'glow',
+    kicker: 'NCTF® · Cóctel de vitaminas',
+    title: 'Glow',
+    script: 'skin',
+    badge: 'Hidratación desde adentro',
+    href: '#nctf-vitaminas',
+    alt: 'Modelo sonriente tocando su rostro con piel luminosa e hidratada',
+    pos: '45% 30%',
+    posMobile: '42% 20%',
+    tone: '#ffffff',
+    image: glow,
   },
   {
-    id: 'prp',
-    eyebrow: 'Plasma rico en plaquetas',
-    title: 'Rejuvenece con',
-    accent: 'tu propia piel',
-    text: 'Tus factores de crecimiento estimulan colágeno para una piel más firme, uniforme y sana, de forma natural.',
-    cta: 'Reservar evaluación',
-    treatment: 'Plasma rico en plaquetas',
-    tone: 'cream',
-    alt: 'Paciente relajada durante tratamiento de plasma rico en plaquetas',
-    pos: '45% 40%',
-    image: plasma,
+    id: 'laser',
+    kicker: 'Depilación láser',
+    title: 'Piel',
+    script: 'suave',
+    badge: 'Apta para todo tipo de piel',
+    href: '#depilacion-laser',
+    alt: 'Piernas de modelo con piel suave tras depilación láser',
+    pos: '60% 50%',
+    posMobile: '62% 30%',
+    tone: '#ffffff',
+    image: laser,
   },
   {
-    id: 'equipo',
-    eyebrow: 'Nuestro equipo médico',
-    title: 'Tu piel en',
-    accent: 'manos médicas',
-    text: `Cada tratamiento comienza con una evaluación personalizada de ${site.medicalDirector.name}, nuestra directora médica.`,
-    cta: 'Reservar con la doctora',
-    tone: 'blush',
-    alt: `${site.medicalDirector.name}, directora médica de LaClinic`,
-    pos: '50% 22%',
-    image: dra,
+    id: 'body',
+    kicker: 'Lipo sin cirugía · Teslaformer',
+    title: 'Body',
+    script: 'sculpt',
+    badge: 'Reduce medidas sin quirófano',
+    href: '#lipo-sin-cirugia',
+    alt: 'Silueta de modelo con abdomen tonificado',
+    pos: '50% 40%',
+    posMobile: '50% 25%',
+    tone: '#f5d2ca',
+    image: corporal,
+  },
+  {
+    id: 'hollywood',
+    kicker: 'Hollywood Peel',
+    title: 'Luce',
+    script: 'radiante',
+    badge: 'Luminosidad inmediata',
+    href: '#hollywood-peel',
+    alt: 'Primer plano de labios y piel luminosa de modelo',
+    pos: '50% 40%',
+    posMobile: '55% 30%',
+    tone: '#f5d2ca',
+    image: labios,
   },
 ];
 
 const slides: Slide[] = await Promise.all(
   raw.map(async ({ image, ...s }) => {
-    const img = await getImage({ src: image, widths: [480, 720, 960], format: 'webp', width: 960 });
+    const img = await getImage({ src: image, widths: [640, 960, 1280, 1600], format: 'webp', width: 1600 });
     return {
       ...s,
-      ctaHref: waLink(s.treatment ? `Hola LaClinic, quiero información sobre ${s.treatment}.` : undefined),
       img: {
         src: img.src,
         srcset: img.srcSet.attribute,
@@ -81,6 +99,6 @@ const slides: Slide[] = await Promise.all(
 );
 ---
 
-<section aria-label="Destacados">
+<section aria-label="Campañas destacadas">
   <HeroSlider client:idle slides={slides} />
 </section>

@@ -1,19 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { IconArrow } from './icons';
 
 export type Slide = {
   id: string;
-  eyebrow: string;
+  /** Línea pequeña sobre el título (mayúsculas espaciadas) */
+  kicker: string;
+  /** Palabra grande del afiche */
   title: string;
-  /** Parte del título en cursiva (acento) */
-  accent: string;
-  text: string;
-  cta: string;
-  ctaHref: string;
-  treatment?: string;
-  tone: 'blush' | 'sage' | 'cream';
+  /** Palabra en cursiva que se superpone al título */
+  script: string;
+  /** Texto dentro del recuadro claro */
+  badge: string;
+  /** Destino del clic (ancla del tratamiento) */
+  href: string;
   alt: string;
+  /** object-position en escritorio / móvil */
   pos: string;
+  posMobile: string;
+  /** Color base del afiche (se funde con la foto) */
+  tone: string;
   img: { src: string; srcset: string; width: number; height: number };
 };
 
@@ -22,21 +26,16 @@ interface Props {
   interval?: number;
 }
 
-const TONES = {
-  blush: { bg: 'bg-blush-100', from: 'from-blush-100' },
-  sage: { bg: 'bg-sage-50', from: 'from-sage-50' },
-  cream: { bg: 'bg-cream', from: 'from-cream' },
-} as const;
-
 /**
- * Portada a pantalla completa.
- * Avanza solo, con swipe en celular y con las flechas del teclado. Indicadores centrados dentro de la portada.
+ * Portada tipo afiche de campaña: foto de modelo + tipografía editorial grande.
+ * Todo el afiche es clicable. Avanza solo, con swipe, flechas y teclado.
  */
-export default function HeroSlider({ slides, interval = 6500 }: Props) {
+export default function HeroSlider({ slides, interval = 6000 }: Props) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const startX = useRef<number | null>(null);
+  const moved = useRef(false);
   const n = slides.length;
 
   const go = useCallback((i: number) => setActive(((i % n) + n) % n), [n]);
@@ -58,15 +57,18 @@ export default function HeroSlider({ slides, interval = 6500 }: Props) {
     if (startX.current === null) return;
     const dx = e.clientX - startX.current;
     startX.current = null;
-    if (Math.abs(dx) > 45) go(active + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 45) {
+      moved.current = true;
+      go(active + (dx < 0 ? 1 : -1));
+    }
   };
 
   return (
     <div
       role="region"
       aria-roledescription="carrusel"
-      aria-label="Tratamientos destacados"
-      className="relative"
+      aria-label="Campañas destacadas"
+      className="group/hero relative mx-auto max-w-[1720px] sm:px-4 sm:pt-4 lg:px-6"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -76,35 +78,40 @@ export default function HeroSlider({ slides, interval = 6500 }: Props) {
         if (e.key === 'ArrowLeft') go(active - 1);
       }}
     >
-      {/* Slides apilados en la misma celda: altura de pantalla completa, sin saltos */}
       <div
-        className="grid min-h-[calc(100svh-164px)] touch-pan-y select-none overflow-hidden md:min-h-[calc(100svh-200px)] xl:min-h-[calc(100svh-262px)]"
-        onPointerDown={(e) => (startX.current = e.clientX)}
+        className="relative grid h-[min(80svh,660px)] touch-pan-y select-none overflow-hidden sm:rounded-2xl lg:h-[clamp(460px,calc(100svh-320px),640px)]"
+        onPointerDown={(e) => {
+          startX.current = e.clientX;
+          moved.current = false;
+        }}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (startX.current = null)}
       >
         {slides.map((s, i) => {
           const on = i === active;
-          const tone = TONES[s.tone];
-          const reveal = on ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0';
+          const reveal = on ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0';
           return (
-            <article
+            <a
               key={s.id}
+              href={s.href}
               role="group"
               aria-roledescription="diapositiva"
-              aria-label={`${i + 1} de ${n}: ${s.eyebrow}`}
+              aria-label={`${i + 1} de ${n}: ${s.title} ${s.script}. ${s.badge}`}
               aria-hidden={!on}
-              inert={!on}
-              className={`col-start-1 row-start-1 flex flex-col transition-opacity duration-[900ms] ease-out lg:grid lg:grid-cols-2 ${tone.bg} ${
-                on ? 'z-10 opacity-100' : 'z-0 opacity-0'
+              tabIndex={on ? 0 : -1}
+              onClick={(e) => moved.current && e.preventDefault()}
+              draggable={false}
+              className={`col-start-1 row-start-1 block overflow-hidden transition-opacity duration-[900ms] ease-out ${
+                on ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
               }`}
+              style={{ backgroundColor: s.tone }}
             >
-              {/* Imagen */}
-              <div className="relative min-h-[28svh] flex-1 overflow-hidden lg:order-last lg:min-h-0">
+              {/* Foto: ocupa todo en móvil y el lado derecho en escritorio */}
+              <div className="absolute inset-0 lg:left-[38%]">
                 <img
                   src={s.img.src}
                   srcSet={s.img.srcset}
-                  sizes="(min-width:1024px) 50vw, 100vw"
+                  sizes="(min-width:1024px) 62vw, 100vw"
                   width={s.img.width}
                   height={s.img.height}
                   alt={s.alt}
@@ -112,80 +119,107 @@ export default function HeroSlider({ slides, interval = 6500 }: Props) {
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : 'low'}
                   decoding="async"
-                  style={{ objectPosition: s.pos }}
-                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${
-                    on && !reduced ? 'scale-100' : 'scale-[1.06]'
+                  style={{ ['--pos' as string]: s.pos, ['--pos-m' as string]: s.posMobile }}
+                  className={`h-full w-full object-cover [object-position:var(--pos-m)] lg:[object-position:var(--pos)] transition-transform duration-[7000ms] ease-out ${
+                    on && !reduced ? 'scale-100' : 'scale-[1.08]'
                   }`}
                 />
-                <div
-                  className={`pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t to-transparent lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-32 lg:bg-gradient-to-r ${tone.from}`}
-                />
               </div>
 
-              {/* Texto: alineado con el contenedor del resto de la página */}
-              <div className="flex flex-col justify-center px-6 pb-16 pt-2 sm:px-10 sm:pb-20 lg:py-10 lg:pb-16 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pr-12">
-                <p className={`eyebrow transition-all delay-200 duration-700 ${reveal}`}>{s.eyebrow}</p>
-                <h2
-                  className={`mt-4 text-[2.5rem] leading-[1.02] transition-all delay-300 duration-700 sm:text-6xl 2xl:text-[5.25rem] ${reveal}`}
-                >
-                  {s.title} <em>{s.accent}</em>
-                </h2>
-                <p
-                  className={`mt-4 max-w-md text-base text-sage-800 transition-all delay-[400ms] duration-700 sm:mt-6 sm:text-lg ${reveal}`}
-                >
-                  {s.text}
+              {/* Fundido del color del afiche sobre la foto */}
+              <div
+                className="pointer-events-none absolute inset-0 lg:hidden"
+                style={{ background: `linear-gradient(to top, ${s.tone} 8%, ${s.tone}e6 34%, ${s.tone}00 68%)` }}
+              />
+              <div
+                className="pointer-events-none absolute inset-0 hidden lg:block"
+                style={{ background: `linear-gradient(to right, ${s.tone} 40%, ${s.tone}d9 48%, ${s.tone}00 66%)` }}
+              />
+              {/* Brillos suaves tipo estudio */}
+              <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-white/40 blur-3xl" />
+
+              {/* Texto del afiche */}
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-16 text-center text-ink sm:pb-20 lg:inset-y-0 lg:left-0 lg:right-auto lg:w-[52%] lg:justify-center lg:pb-0 lg:pl-[6%]">
+                <p className={`text-[11px] font-semibold uppercase tracking-[0.35em] text-graphite-700 transition-all delay-150 duration-700 sm:text-[13px] ${reveal}`}>
+                  {s.kicker}
                 </p>
-                <div className={`mt-7 flex flex-col gap-3 transition-all delay-500 duration-700 sm:mt-9 sm:flex-row ${reveal}`}>
-                  <a href={s.ctaHref} data-booking data-treatment={s.treatment} className="btn btn-primary">
-                    {s.cta} <IconArrow size={18} />
-                  </a>
-                  <a href="#tratamientos" className="btn btn-outline hidden bg-white/40 sm:inline-flex">
-                    Ver tratamientos
-                  </a>
-                </div>
+                <p
+                  className={`mt-3 font-display text-[clamp(3.6rem,15vw,8.75rem)] font-medium uppercase leading-[0.85] tracking-[0.02em] transition-all delay-200 duration-700 ${reveal}`}
+                >
+                  {s.title}
+                </p>
+                <p
+                  className={`-mt-[0.32em] font-display text-[clamp(3rem,12vw,7rem)] font-semibold italic lowercase leading-[0.9] text-ink transition-all delay-300 duration-700 ${reveal}`}
+                >
+                  {s.script}
+                </p>
+                <p
+                  className={`mt-6 bg-ink px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.28em] text-white transition-all delay-[400ms] duration-700 sm:px-7 sm:text-[15px] ${reveal}`}
+                >
+                  {s.badge}
+                </p>
+                <p
+                  className={`mt-6 flex items-center gap-3 text-[13px] uppercase tracking-[0.2em] text-ink transition-all delay-500 duration-700 sm:text-[15px] ${reveal}`}
+                >
+                  Click <strong className="font-bold">aquí</strong> para ver más
+                  <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" fill="currentColor"><path d="M0 0l16 9-16 9z" /></svg>
+                </p>
               </div>
-            </article>
+            </a>
           );
         })}
-      </div>
 
-      {/* Indicadores: centrados, dentro de la portada */}
-      <div
-        role="tablist"
-        aria-label="Elegir diapositiva"
-        className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-white/70 px-3 py-1 backdrop-blur-md sm:bottom-8"
-      >
-        {slides.map((s, i) => {
-          const on = i === active;
-          return (
-            <button
-              key={s.id}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              aria-label={`Ir a: ${s.eyebrow}`}
-              onClick={() => go(i)}
-              className="group flex h-7 items-center px-1"
-            >
-              <span
-                className={`relative block h-[3px] overflow-hidden rounded-full bg-sage-200 transition-all duration-500 ${
-                  on ? 'w-10' : 'w-4 group-hover:bg-sage-500'
-                }`}
+        {/* Flechas */}
+        {(['prev', 'next'] as const).map((dir) => (
+          <button
+            key={dir}
+            type="button"
+            aria-label={dir === 'prev' ? 'Anterior' : 'Siguiente'}
+            onClick={() => go(active + (dir === 'prev' ? -1 : 1))}
+            className={`absolute top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-ink opacity-0 shadow-sm backdrop-blur-md transition-all hover:bg-white group-hover/hero:opacity-100 focus-visible:opacity-100 sm:grid ${
+              dir === 'prev' ? 'left-4' : 'right-4'
+            }`}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d={dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+            </svg>
+          </button>
+        ))}
+
+        {/* Indicadores */}
+        <div role="tablist" aria-label="Elegir campaña" className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 sm:bottom-6">
+          {slides.map((s, i) => {
+            const on = i === active;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-label={`Ir a: ${s.title} ${s.script}`}
+                onClick={() => go(i)}
+                className="group flex h-7 items-center px-1"
               >
-                {on && (
-                  <span
-                    key={`${active}-${paused}`}
-                    className="absolute inset-y-0 left-0 rounded-full bg-sage-800"
-                    style={{
-                      width: reduced || paused ? '100%' : undefined,
-                      animation: reduced || paused ? undefined : `slider-progress ${interval}ms linear forwards`,
-                    }}
-                  />
-                )}
-              </span>
-            </button>
-          );
-        })}
+                <span
+                  className={`relative block h-[3px] overflow-hidden rounded-full bg-ink/20 transition-all duration-500 ${
+                    on ? 'w-10' : 'w-4 group-hover:bg-ink/50'
+                  }`}
+                >
+                  {on && (
+                    <span
+                      key={`${active}-${paused}`}
+                      className="absolute inset-y-0 left-0 rounded-full bg-ink"
+                      style={{
+                        width: reduced || paused ? '100%' : undefined,
+                        animation: reduced || paused ? undefined : `slider-progress ${interval}ms linear forwards`,
+                      }}
+                    />
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

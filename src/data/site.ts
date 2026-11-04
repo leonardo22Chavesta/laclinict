@@ -38,10 +38,12 @@ export const waLink = (msg = 'Hola LaClinic, quiero agendar una evaluación.') =
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 export const nav = [
-  { label: 'Tratamientos', href: '#tratamientos' },
+  { label: 'Promociones', href: '#promociones' },
+  { label: 'Rostro', href: '#cat-facial' },
+  { label: 'Piel', href: '#cat-piel' },
+  { label: 'Cuerpo', href: '#cat-corporal' },
+  { label: 'Depilación Láser', href: '#cat-laser-bienestar' },
   { label: 'Resultados', href: '#resultados' },
-  { label: 'Equipo médico', href: '#equipo' },
-  { label: 'Proceso', href: '#proceso' },
-  { label: 'Preguntas', href: '#preguntas' },
+  { label: 'Médicos', href: '#equipo' },
   { label: 'Contacto', href: '#contacto' },
 ];
