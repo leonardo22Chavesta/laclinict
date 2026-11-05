@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+// Solo fotos propias de LaClinic.
+import hidrofacial from '@/assets/img/hero/hidrofacial.jpg';
+import lifting from '@/assets/img/service-1.jpg';
+import pielLuminosa from '@/assets/img/hero/piel-luminosa.jpg';
+import teslaformer from '@/assets/img/corporales-teslaformer.jpg';
+import depilacion from '@/assets/img/capilares-depi.jpg';
+import secuelas from '@/assets/img/medicina-secuelas.jpg';
+import { waLink } from '@/data/site';
+
+/*
+  Afiches de promociones del mes. Cada tarjeta = un flyer:
+  foto de la clínica + palabra grande + recuadro. Edita `tag` para la promo vigente.
+  `zoom` + `origin` acercan la parte de la foto sin texto en las piezas que vienen de redes.
+*/
+const promos = [
+  { kicker: 'Hydrafacial', title: 'Limpiezas', script: 'premium', tag: 'Promo del mes', img: hidrofacial, origin: '35% 50%', zoom: 1, treatment: 'Hydrafacial' },
+  { kicker: 'HIFU · Hilos tensores', title: 'Lifting', script: 'sin cirugía', tag: 'Evaluación incluida', img: lifting, origin: '60% 30%', zoom: 1, treatment: 'HIFU · Lifting sin cirugía' },
+  { kicker: 'NCTF® · Vitaminas', title: 'Glow', script: 'pack', tag: 'Promo del mes', img: pielLuminosa, origin: '50% 25%', zoom: 1, treatment: 'NCTF® · Cóctel de vitaminas' },
+  { kicker: 'Lipo sin cirugía', title: 'Body', script: 'sculpt', tag: 'Paquete de sesiones', img: teslaformer, origin: '62% 65%', zoom: 2, treatment: 'Lipo sin cirugía' },
+  { kicker: 'Depilación láser', title: 'Láser', script: 'total', tag: 'Promo del mes', img: depilacion, origin: '55% 40%', zoom: 1.7, treatment: 'Depilación láser' },
+  { kicker: 'Acné · Manchas', title: 'Piel', script: 'limpia', tag: 'Evaluación incluida', img: secuelas, origin: '22% 40%', zoom: 1.8, treatment: 'Tratamiento del acné' },
+];
+---
+
+<section id="promociones" aria-labelledby="promos-title" class="bg-white py-20 sm:py-28">
+  <div class="container-x">
+    <div class="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:items-end lg:text-left">
+      <div>
+        <p class="eyebrow">Solo este mes</p>
+        <h2 id="promos-title" class="mt-4 text-[2.6rem] leading-none sm:text-6xl">
+          Promociones <em>del mes</em>
+        </h2>
+      </div>
+      <a href={waLink('Hola LaClinic, quiero conocer las promociones del mes.')} data-booking class="btn btn-primary">
+        Consultar promociones
+      </a>
+    </div>
+
+    <ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      {
+        promos.map((p) => (
+          <li>
+            <a
+              href={waLink(`Hola LaClinic, quiero la promoción de ${p.treatment}.`)}
+              data-booking
+              data-treatment={p.treatment}
+              class="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-graphite-800 sm:rounded-2xl"
+            >
+              <Image
+                src={p.img}
+                alt=""
+                widths={[360, 560, 760]}
+                sizes="(min-width:1024px) 33vw, 50vw"
+                class="absolute inset-0 h-full w-full object-cover"
+                style={`object-position:${p.origin};transform:scale(${p.zoom});transform-origin:${p.origin}`}
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-graphite-900 sm:left-5 sm:top-5 sm:text-[11px]">
+                {p.tag}
+              </span>
+              <div class="absolute inset-x-0 bottom-0 p-4 text-center text-white sm:p-7">
+                <p class="font-montserrat text-[9px] font-medium uppercase tracking-[0.25em] text-white/85 sm:text-[11px]">{p.kicker}</p>
+                <p class="poster-title mt-1 font-display text-[1.9rem] uppercase leading-none sm:text-[2.6rem] lg:text-[2.9rem]">{p.title}</p>
+                <p class="poster-title -mt-1.5 font-script text-[1.45rem] font-medium italic lowercase leading-none text-blush-300 sm:text-[2rem] lg:text-[2.2rem]">{p.script}</p>
+                <p class="mt-4 inline-flex items-center gap-2 border-b border-white/50 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors group-hover:border-white sm:text-[12px]">
+                  Lo quiero
+                  <svg width="10" height="12" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M0 0l16 9-16 9z" /></svg>
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

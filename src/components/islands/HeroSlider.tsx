@@ -79,7 +79,7 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
       }}
     >
       <div
-        className="relative grid h-[min(80svh,660px)] touch-pan-y select-none overflow-hidden lg:aspect-[2.86/1] lg:h-auto lg:max-h-[600px] lg:w-full"
+        className="relative grid h-[min(86svh,720px)] touch-pan-y select-none overflow-hidden lg:aspect-[2.86/1] lg:h-auto lg:max-h-[600px] lg:w-full"
         onPointerDown={(e) => {
           startX.current = e.clientX;
           moved.current = false;
@@ -106,61 +106,66 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
               }`}
               style={{ backgroundColor: s.tone }}
             >
-              {/* Foto: ocupa todo en móvil y el lado derecho en escritorio */}
-              <div className="absolute inset-0 lg:left-[38%]">
+              {/*
+                Foto real, nítida y sin "lavar": arriba en móvil, mitad derecha en escritorio.
+                Solo un borde corto se funde con el color del afiche (antes el fundido era muy
+                largo y la foto se veía fantasmal, como un maniquí).
+              */}
+              <div className="absolute inset-x-0 top-0 h-[56%] overflow-hidden lg:inset-y-0 lg:left-[50%] lg:right-0 lg:h-auto">
                 <img
                   src={s.img.src}
                   srcSet={s.img.srcset}
-                  sizes="(min-width:1024px) 62vw, 100vw"
+                  sizes="(min-width:1024px) 54vw, 100vw"
                   width={s.img.width}
                   height={s.img.height}
                   alt={s.alt}
                   draggable={false}
-                  loading={i === 0 ? 'eager' : 'lazy'}
+                  loading="eager"
                   fetchPriority={i === 0 ? 'high' : 'low'}
                   decoding="async"
                   style={{ ['--pos' as string]: s.pos, ['--pos-m' as string]: s.posMobile }}
-                  className={`h-full w-full object-cover [object-position:var(--pos-m)] lg:[object-position:var(--pos)] transition-transform duration-[7000ms] ease-out ${
-                    on && !reduced ? 'scale-100' : 'scale-[1.08]'
+                  className={`h-full w-full object-cover [object-position:var(--pos-m)] lg:[object-position:var(--pos)] transition-transform duration-[6000ms] ease-out ${
+                    on && !reduced ? 'scale-100' : 'scale-[1.03]'
                   }`}
+                />
+                {/* Borde corto de unión con el color del afiche */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 lg:hidden"
+                  style={{ background: `linear-gradient(to top, ${s.tone}, ${s.tone}00)` }}
+                />
+                <div
+                  className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 lg:block"
+                  style={{ background: `linear-gradient(to right, ${s.tone}, ${s.tone}00)` }}
                 />
               </div>
 
-              {/* Fundido del color del afiche sobre la foto */}
-              <div
-                className="pointer-events-none absolute inset-0 lg:hidden"
-                style={{ background: `linear-gradient(to top, ${s.tone} 8%, ${s.tone}e6 34%, ${s.tone}00 68%)` }}
-              />
-              <div
-                className="pointer-events-none absolute inset-0 hidden lg:block"
-                style={{ background: `linear-gradient(to right, ${s.tone} 40%, ${s.tone}d9 48%, ${s.tone}00 66%)` }}
-              />
-              {/* Brillos suaves tipo estudio */}
-              <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-white/40 blur-3xl" />
-
               {/* Texto del afiche */}
-              <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-16 text-center text-ink sm:pb-20 lg:inset-y-0 lg:left-0 lg:right-auto lg:w-[52%] lg:justify-center lg:pb-0 lg:pl-[6%]">
-                {/* Tipografía de afiche estilo Medi Esthetic: condensada, alta y fina */}
-                <p className={`font-poster text-[1.15rem] font-normal italic uppercase tracking-[0.02em] text-ink transition-all delay-150 duration-700 sm:text-[1.6rem] ${reveal}`}>
+              <div className="absolute inset-x-0 bottom-0 flex h-[44%] flex-col items-center justify-center px-6 pb-8 text-center text-ink lg:inset-y-0 lg:left-[6%] lg:right-auto lg:h-auto lg:w-[44%] lg:pb-0">
+                {/*
+                  Tipografía igual al banner "FILLERS week" de Medi Esthetic:
+                  título fino y ancho (Italiana) + palabra en cursiva gruesa encima (Playfair Italic)
+                  + recuadro con letra espaciada (Montserrat) + "Click aquí" (Open Sans).
+                */}
+                <p className={`font-montserrat text-[11px] font-medium uppercase tracking-[0.3em] text-graphite-800 transition-all delay-150 duration-700 sm:text-[12px] lg:text-[min(0.85vw,0.8rem)] ${reveal}`}>
                   {s.kicker}
                 </p>
                 <p
-                  className={`mt-3 font-poster text-[clamp(4.5rem,17vw,9.5rem)] font-light uppercase leading-[0.88] tracking-[0.01em] text-ink transition-all delay-200 duration-700 ${reveal}`}
+                  className={`mt-2 font-display text-[clamp(3rem,12vw,5rem)] uppercase leading-[0.95] lg:text-[min(7.2vw,8rem)] tracking-[0.02em] text-ink transition-all delay-200 duration-700 ${reveal}`}
                 >
                   {s.title}
                 </p>
                 <p
-                  className={`poster-gradient font-poster text-[clamp(4.5rem,17vw,9.5rem)] font-light italic uppercase leading-[0.95] transition-all delay-300 duration-700 ${reveal}`}
+                  className={`poster-gradient -mt-[0.32em] font-script text-[clamp(2.6rem,10vw,4.2rem)] font-medium italic lowercase leading-[1.05] lg:text-[min(6vw,6.6rem)] transition-all delay-300 duration-700 ${reveal}`}
                 >
                   {s.script}
                 </p>
                 <p
-                  className={`mt-4 font-poster text-[1.2rem] font-normal italic tracking-[0.03em] text-graphite-800 transition-all delay-[400ms] duration-700 sm:text-[1.7rem] ${reveal}`}
+                  className={`mt-4 bg-blush-100 px-4 py-2 font-montserrat text-[11px] font-medium uppercase tracking-[0.24em] text-graphite-900 shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-all delay-[400ms] duration-700 sm:px-6 sm:text-[14px] lg:whitespace-nowrap lg:px-[1.6vw] lg:py-[0.55vw] lg:text-[min(1.4vw,1.5rem)] lg:tracking-[0.2em] ${reveal}`}
                 >
                   {s.badge}
                 </p>
                 <p
-                  className={`mt-5 flex items-center gap-3 font-poster text-[15px] uppercase tracking-[0.18em] text-ink transition-all delay-500 duration-700 sm:text-[18px] ${reveal}`}
+                  className={`mt-5 flex items-center gap-2 font-sans text-[13px] uppercase tracking-[0.06em] text-ink transition-all delay-500 duration-700 sm:text-[14px] lg:mt-[2vw] lg:text-[min(1.1vw,1.1rem)] ${reveal}`}
                 >
                   Click <strong className="font-bold">aquí</strong> para ver más
                   <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" fill="currentColor"><path d="M0 0l16 9-16 9z" /></svg>

@@ -56,7 +56,7 @@ export default function MobileMenu({ items, phone, phoneHref, waHref, logoSrc }:
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-4 font-display text-[1.9rem] leading-tight text-ink"
+                className="flex items-center justify-between py-4 font-nav text-[1.35rem] leading-tight text-ink"
               >
                 <span className="flex items-center gap-4">
                   <span className="h-1.5 w-1.5 rotate-45 bg-blush-500" aria-hidden="true" />

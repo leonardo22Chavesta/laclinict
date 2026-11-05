@@ -1,14 +1,13 @@
 @import "tailwindcss";
-/* Tipografía estilo Medi Esthetic (equivalentes libres):
-   Black Mango → Italiana · Proxima Nova → Figtree · Montserrat (igual) */
+/* Tipografía igual a mediesthetic.com.pe (equivalentes libres donde la suya es de pago):
+   títulos → Italiana (como "FILLERS") · cursiva de afiche → Playfair Display Italic ("week")
+   textos → Open Sans · menú → Roboto · recuadros y etiquetas → Montserrat */
 @import "@fontsource/italiana";
-@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/open-sans";
 @import "@fontsource-variable/montserrat";
-@import "@fontsource/barlow-condensed/300.css";
-@import "@fontsource/barlow-condensed/300-italic.css";
-@import "@fontsource/barlow-condensed/400.css";
-@import "@fontsource/barlow-condensed/400-italic.css";
-@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
 
 /* ------------------------------------------------------------------
    LaClinic · Design tokens (v3 — paleta de marca)
@@ -25,10 +24,11 @@
    ------------------------------------------------------------------ */
 @theme {
   --font-display: "Italiana", ui-serif, Georgia, serif;
-  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-montserrat: "Montserrat Variable", "Montserrat", ui-sans-serif, sans-serif;
-  /* Letra de los afiches del banner (como "ZAFFIRO LIFTING" de Medi Esthetic) */
-  --font-poster: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-nav: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  /* Palabra en cursiva de los afiches (como "week" en el banner de Medi Esthetic) */
+  --font-script: "Playfair Display Variable", "Playfair Display", ui-serif, Georgia, serif;
 
   --color-ink: #1b1b1b;
   --color-paper: #ffffff;
@@ -118,7 +118,7 @@
 
   /* Botones rectos y sobrios, como los de Medi Esthetic */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-7 py-3 font-montserrat text-[13px] font-semibold transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-7 py-3 font-sans text-[13px] font-semibold transition-all duration-300;
   }
   .btn-primary { @apply bg-graphite-800 text-white hover:bg-graphite-900; }
   .btn-outline { @apply border border-graphite-800/60 text-ink hover:border-graphite-800 hover:bg-graphite-50; }
@@ -157,4 +157,9 @@
   background-clip: text;
   color: transparent;
   padding-inline: 0.06em; /* evita que la cursiva se recorte */
+}
+
+/* Texto blanco sobre foto (afiches de promociones): sombra suave para que se lea */
+.poster-title {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
 }

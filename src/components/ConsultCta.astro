@@ -1,67 +1,34 @@
 ---
-import { Image } from 'astro:assets';
-import piel from '@/assets/img/modelos/piel.jpg';
-import glow from '@/assets/img/modelos/glow.jpg';
-import perfil from '@/assets/img/modelos/perfil.jpg';
-import labios from '@/assets/img/modelos/labios.jpg';
+import Icon from './Icon.astro';
 import { waLink } from '@/data/site';
-
-const photos = [
-  { img: piel, pos: 'object-[50%_30%]' },
-  { img: glow, pos: 'object-[45%_25%]' },
-  { img: perfil, pos: 'object-[60%_25%]' },
-  { img: labios, pos: 'object-[50%_40%]' },
-];
 ---
 
-<section aria-labelledby="consult-title" class="bg-white py-14 sm:py-16">
-  <div class="container-x grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
-    <!-- Carrusel de fotos con flecha -->
-    <div class="relative">
-      <ul class="consult-track flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none]">
-        {
-          photos.map((p) => (
-            <li class="w-[calc(50%-4px)] shrink-0 snap-start">
-              <Image
-                src={p.img}
-                alt=""
-                widths={[300, 500]}
-                sizes="(min-width:1024px) 280px, 50vw"
-                class={`aspect-[3/4] w-full object-cover ${p.pos}`}
-              />
-            </li>
-          ))
-        }
-      </ul>
-      <button
-        type="button"
-        class="consult-next absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ink shadow transition hover:bg-white"
-        aria-label="Ver más fotos"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-      </button>
-    </div>
+<section aria-labelledby="consult-title" class="py-10 sm:py-16">
+  <div class="container-x">
+    <div class="relative overflow-hidden rounded-3xl bg-blush-300 px-6 py-14 text-ink sm:px-12 sm:py-16 lg:px-16">
+      <div aria-hidden="true" class="diamond -right-28 -top-28 h-72 w-72 bg-white! opacity-50"></div>
+      <div aria-hidden="true" class="diamond -bottom-40 right-40 hidden h-56 w-56 bg-blush-100! md:block"></div>
 
-    <div class="text-center">
-      <h2 id="consult-title" class="text-[1.6rem] sm:text-[1.9rem]">¿No sabes cuál es el tratamiento ideal para ti?</h2>
-      <p class="mt-5 text-[15px] font-bold text-ink">¡Es totalmente normal tener dudas!</p>
-      <p class="mx-auto mt-4 max-w-md text-[15px] text-graphite-800">
-        Cada piel y cada cuerpo son únicos. Agenda tu evaluación con nuestro equipo médico y descubre exactamente lo que
-        necesitas para lograr los resultados que esperas, con total seguridad.
-      </p>
-      <a href={waLink('Hola LaClinic, quiero agendar una consulta médica.')} data-booking class="btn btn-primary mt-7 min-w-[15rem]">
-        Agendar Consulta Médica
-      </a>
+      <div class="relative grid gap-10 md:grid-cols-12 md:items-center">
+        <div class="md:col-span-7">
+          <p class="text-[13px] font-medium tracking-[0.08em] text-graphite-800">Primera cita</p>
+          <h2 id="consult-title" class="mt-4 text-4xl text-ink sm:text-5xl">
+            ¿No sabes qué tratamiento <em class="text-ink!">es para ti?</em>
+          </h2>
+          <p class="mt-5 max-w-xl text-lg text-graphite-800">
+            Es lo más natural. En tu evaluación te escuchamos, analizamos tu piel y te proponemos un plan claro y a tu
+            ritmo, sin compromiso.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3 md:col-span-4 md:col-start-9">
+          <a href={waLink('Hola LaClinic, necesito orientación para elegir un tratamiento.')} data-booking class="btn btn-primary">
+            Reservar mi evaluación <Icon name="arrow" size={18} />
+          </a>
+          <a href={waLink('Hola LaClinic, tengo una consulta.')} target="_blank" rel="noopener" class="btn btn-outline bg-white/40">
+            <Icon name="whatsapp" size={18} /> Escribirnos por WhatsApp
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-
-<script>
-  const track = document.querySelector<HTMLElement>('.consult-track');
-  const next = document.querySelector<HTMLButtonElement>('.consult-next');
-  next?.addEventListener('click', () => {
-    if (!track) return;
-    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    track.scrollTo({ left: end ? 0 : track.scrollLeft + track.clientWidth / 2, behavior: 'smooth' });
-  });
-</script>

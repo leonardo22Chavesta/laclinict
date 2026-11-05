@@ -3,32 +3,40 @@ import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Hero from '@/components/Hero.astro';
 import TrustBar from '@/components/TrustBar.astro';
-import Categories from '@/components/Categories.astro';
+import QuickAccess from '@/components/QuickAccess.astro';
+import Promos from '@/components/Promos.astro';
+import Services from '@/components/Services.astro';
 import ConsultCta from '@/components/ConsultCta.astro';
-import Location from '@/components/Location.astro';
-import Subscribe from '@/components/Subscribe.astro';
+import Results from '@/components/Results.astro';
+import Team from '@/components/Team.astro';
+import Process from '@/components/Process.astro';
+import Faq from '@/components/Faq.astro';
+import Contact from '@/components/Contact.astro';
 import Footer from '@/components/Footer.astro';
 import BookingModal from '@/components/islands/BookingModal';
 import { categories } from '@/data/services';
 import { site } from '@/data/site';
 
-// Portada con la misma estructura que mediesthetic.com.pe; el detalle vive en páginas internas
-// (/tratamientos, /medicos, /contacto).
 const title = `Medicina Estética en ${site.city} | Rejuvenecimiento Facial, Láser y Corporal · LaClinic`;
 const description = `Clínica de medicina estética en ${site.city}: bótox, HIFU, NCTF, plasma rico en plaquetas, hilos tensores, depilación láser y tratamientos corporales. Resultados naturales con médicas especialistas. Agenda tu evaluación.`;
 
 const bookingGroups = categories.map((c) => ({ label: c.label, options: c.services.map((s) => s.name) }));
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} faq>
   <Header />
   <main id="contenido">
     <Hero />
     <TrustBar />
-    <Categories />
+    <QuickAccess />
+    <Promos />
+    <Services />
     <ConsultCta />
-    <Location />
-    <Subscribe />
+    <Results />
+    <Team />
+    <Process />
+    <Faq />
+    <Contact />
   </main>
   <Footer />
   <BookingModal client:idle whatsapp={site.whatsapp} groups={bookingGroups} />
