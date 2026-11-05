@@ -25,7 +25,9 @@ const clinicSchema = {
   logo: ogImage,
   telephone: site.phoneE164,
   email: site.email,
-  priceRange: '$$',
+  priceRange: '$',
+  currenciesAccepted: 'PEN',
+  hasMap: site.mapsUrl,
   medicalSpecialty: ['Dermatology', 'PlasticSurgery'],
   address: {
     '@type': 'PostalAddress',
@@ -50,6 +52,16 @@ const clinicSchema = {
       })),
     })),
   },
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  inLanguage: 'es-PE',
+  publisher: { '@id': `${site.url}/#clinic` },
 };
 
 const faqSchema = {
@@ -83,12 +95,20 @@ const faqSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${site.name} · ${site.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="apple-touch-icon" href="/og-logo.png" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="author" content={site.name} />
 
     <meta name="geo.placename" content={site.city} />
     <meta name="geo.region" content={site.country} />
 
     <script type="application/ld+json" set:html={JSON.stringify(clinicSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     {faq && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   </head>
   <body>

@@ -124,7 +124,7 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
           className="pt-14"
         >
           <div className="mx-auto max-w-2xl text-center">
-            <h3 className="text-[1.6rem] sm:text-[1.9rem]">{c.title}</h3>
+            <h3 className="text-[1.4rem] sm:text-[1.6rem]">{c.title}</h3>
             <p className="mt-4 text-graphite-700">{c.intro}</p>
           </div>
 
@@ -147,7 +147,7 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
                   </div>
                   <div className="flex flex-1 flex-col py-1 pr-2 sm:px-3 sm:pb-3 sm:pt-6">
                     <p className="text-[13px] text-graphite-700">{s.concern}</p>
-                    <h4 className="mt-1.5 text-2xl sm:text-[1.75rem]">{s.name}</h4>
+                    <h4 className="mt-1.5 text-xl sm:text-[1.35rem]">{s.name}</h4>
                     <p className="mt-2 flex-1 text-[15px] text-graphite-700 sm:mt-3">{s.benefit}</p>
                     <ul className="mt-5 hidden flex-wrap gap-2 sm:flex" aria-label="Características">
                       {s.tags.map((t) => (
@@ -176,7 +176,7 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
             >
               <div>
                 
-                <p className="mt-4 max-w-md font-display text-3xl leading-tight">
+                <p className="mt-4 max-w-md text-2xl font-light leading-tight">
                   ¿No sabes por dónde empezar? <em className="accent">Te orientamos</em> en tu primera cita.
                 </p>
               </div>

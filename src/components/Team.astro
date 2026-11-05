@@ -24,7 +24,7 @@ const values = [
           class="aspect-[500/647] w-full rounded-2xl object-cover"
         />
         <div class="absolute -bottom-8 left-6 rounded-xl bg-paper px-5 py-4 shadow-[0_8px_30px_-12px_rgba(30,36,31,0.18)] sm:-left-8">
-          <p class="font-display text-2xl leading-tight">{site.medicalDirector.name}</p>
+          <p class="text-xl font-medium leading-tight">{site.medicalDirector.name}</p>
           <p class="mt-0.5 text-[13px] text-graphite-700">{site.medicalDirector.role}</p>
           <p class="text-[13px] text-graphite-700">{site.medicalDirector.license}</p>
         </div>
@@ -33,7 +33,7 @@ const values = [
 
     <div class="lg:col-span-6 lg:col-start-7">
       <p class="eyebrow">Nuestro equipo</p>
-      <h2 id="equipo-title" class="mt-5 text-5xl sm:text-6xl">
+      <h2 id="equipo-title" class="mt-5 text-[2.25rem] sm:text-5xl">
         Medicina estética <em>con alma</em>
       </h2>
       <p class="mt-6 text-lg text-graphite-800">
@@ -45,7 +45,7 @@ const values = [
         {
           values.map((v) => (
             <div class="border-t border-graphite-200 pt-5">
-              <dt class="font-display text-2xl">{v.title}</dt>
+              <dt class="text-lg font-medium">{v.title}</dt>
               <dd class="mt-1 text-[15px] text-graphite-700">{v.text}</dd>
             </div>
           ))
@@ -54,7 +54,7 @@ const values = [
 
       <div class="mt-12 flex flex-col gap-5 rounded-2xl bg-blush-300 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <p class="font-display text-3xl">¿Conversamos?</p>
+          <p class="text-[1.75rem] font-light">¿Conversamos?</p>
           <p class="mt-2 text-[15px] text-graphite-800">
             Cuéntanos qué te gustaría mejorar. La primera conversación es para escucharte.
           </p>

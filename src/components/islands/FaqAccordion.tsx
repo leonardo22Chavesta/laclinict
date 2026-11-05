@@ -32,7 +32,7 @@ export default function FaqAccordion({ items }: Props) {
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="flex w-full items-center gap-5 px-6 py-5 text-left sm:px-7"
               >
-                <span className="flex-1 font-display text-2xl leading-snug text-ink">{item.q}</span>
+                <span className="flex-1 text-[1.0625rem] font-medium leading-snug text-ink sm:text-lg">{item.q}</span>
                 <span
                   className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-all duration-300 ${
                     isOpen ? 'rotate-45 bg-graphite-800 text-white' : 'bg-graphite-50 text-ink'

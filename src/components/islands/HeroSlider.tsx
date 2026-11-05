@@ -141,7 +141,7 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
                   {s.kicker}
                 </p>
                 <p
-                  className={`mt-2 font-display text-[clamp(3rem,12vw,5rem)] uppercase leading-[0.95] lg:text-[min(7.2vw,8rem)] tracking-[0.02em] text-ink transition-all delay-200 duration-700 ${reveal}`}
+                  className={`mt-2 font-poster text-[clamp(3rem,12vw,5rem)] uppercase leading-[0.95] lg:text-[min(7.2vw,8rem)] tracking-[0.02em] text-ink transition-all delay-200 duration-700 ${reveal}`}
                 >
                   {s.title}
                 </p>

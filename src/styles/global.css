@@ -1,13 +1,16 @@
 @import "tailwindcss";
-/* Tipografía igual a mediesthetic.com.pe (equivalentes libres donde la suya es de pago):
-   títulos → Italiana (como "FILLERS") · cursiva de afiche → Playfair Display Italic ("week")
-   textos → Open Sans · menú → Roboto · recuadros y etiquetas → Montserrat */
-@import "@fontsource/italiana";
-@import "@fontsource-variable/open-sans";
-@import "@fontsource-variable/montserrat";
-@import "@fontsource-variable/playfair-display/wght-italic.css";
+/* Tipografía
+   Todo el sitio (títulos, preguntas, textos, menú) → Roboto, la misma del menú lateral:
+   es la que mejor se lee en celular y en pantalla.
+   Solo dentro de los afiches (portada y promociones) se mantiene el estilo de campaña:
+   Italiana (palabra grande) + Playfair Display Italic (cursiva) + Montserrat (recuadro). */
+@import "@fontsource/roboto/300.css";
 @import "@fontsource/roboto/400.css";
 @import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/italiana";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
 
 /* ------------------------------------------------------------------
    LaClinic · Design tokens (v3 — paleta de marca)
@@ -23,8 +26,11 @@
      blush-500   #e3a497 → solo decoración, nunca texto sobre blanco
    ------------------------------------------------------------------ */
 @theme {
-  --font-display: "Italiana", ui-serif, Georgia, serif;
-  --font-sans: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Títulos de sección: misma Roboto (antes Italiana, que se leía muy fina) */
+  --font-display: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Solo afiches */
+  --font-poster: "Italiana", ui-serif, Georgia, serif;
   --font-montserrat: "Montserrat Variable", "Montserrat", ui-sans-serif, sans-serif;
   --font-nav: "Roboto", ui-sans-serif, system-ui, sans-serif;
   /* Palabra en cursiva de los afiches (como "week" en el banner de Medi Esthetic) */
@@ -71,22 +77,30 @@
   }
   body {
     @apply bg-paper font-sans text-ink antialiased;
-    font-size: 0.96875rem;
+    font-size: 1rem;
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
     @apply font-display text-ink;
-    font-weight: 400;
     line-height: 1.15;
-    letter-spacing: 0;
     text-wrap: balance;
   }
-  /* Medi Esthetic no usa acentos en cursiva: el <em> se ve igual que el título */
+  /* Títulos grandes: Roboto Light, elegante y legible */
+  h1, h2 {
+    font-weight: 300;
+    letter-spacing: -0.015em;
+  }
+  /* Subtítulos y nombres de tratamiento: un poco más de peso */
+  h3, h4 {
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+  /* Palabra destacada del título: misma letra, más peso (sin cursiva) */
   h1 em, h2 em, h3 em, .accent {
-    @apply font-display;
     font-style: normal;
-    font-weight: 400;
+    font-weight: 500;
     color: inherit;
   }
   strong { font-weight: 500; }

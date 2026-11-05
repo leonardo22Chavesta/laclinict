@@ -44,7 +44,7 @@ const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información so
           {
             nav.map((item) => (
               <li>
-                <a href={item.href} class="relative py-2 text-graphite-700 transition-colors hover:text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-graphite-800 after:transition-transform hover:after:scale-x-100">
+                <a href={item.href} data-spy class="relative py-2 text-graphite-700 transition-colors hover:text-ink aria-[current=true]:text-ink aria-[current=true]:after:scale-x-100 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-graphite-800 after:transition-transform hover:after:scale-x-100">
                   {item.label}
                 </a>
               </li>
@@ -92,5 +92,25 @@ const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información so
     input.addEventListener('change', function () {
       if (items.some(function (i) { return i.name === input.value; })) go();
     });
+  })();
+
+  // Resalta en el menú la sección que se está viendo
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll("a[data-spy]"));
+    var map = {};
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute("href").slice(1));
+      if (el) map[el.id] = a;
+    });
+    var ids = Object.keys(map);
+    if (!ids.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute("aria-current"); });
+        map[e.target.id].setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ids.forEach(function (id) { io.observe(document.getElementById(id)); });
   })();
 </script>

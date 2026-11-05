@@ -63,7 +63,7 @@ export default function BookingModal({ whatsapp, groups }: Props) {
     >
       <div className="relative border-b border-graphite-200 px-6 pb-5 pt-6 sm:px-8">
         <p className="text-[13px] tracking-[0.08em] text-graphite-700">Evaluación médica</p>
-        <h2 id="booking-title" className="mt-1 font-display text-3xl sm:text-4xl">
+        <h2 id="booking-title" className="mt-1 text-[1.75rem] font-light sm:text-3xl">
           Agenda tu cita en LaClinic
         </h2>
         <p className="mt-2 text-[15px] text-graphite-700">
@@ -81,7 +81,7 @@ export default function BookingModal({ whatsapp, groups }: Props) {
 
       {sent ? (
         <div className="px-6 py-10 text-center sm:px-8">
-          <p className="font-display text-3xl">¡Gracias! Ya casi está.</p>
+          <p className="text-2xl font-light">¡Gracias! Ya casi está.</p>
           <p className="mx-auto mt-3 max-w-sm text-graphite-700">
             Abrimos WhatsApp con tu mensaje listo. Solo presiona <strong className="text-ink">enviar</strong> y
             nuestro equipo te responderá para confirmar tu cita.
