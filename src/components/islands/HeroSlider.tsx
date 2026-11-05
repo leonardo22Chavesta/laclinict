@@ -79,7 +79,7 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
       }}
     >
       <div
-        className="relative grid h-[min(86svh,720px)] touch-pan-y select-none overflow-hidden lg:aspect-[2.86/1] lg:h-auto lg:max-h-[600px] lg:w-full"
+        className="relative grid touch-pan-y select-none overflow-hidden lg:aspect-[2.86/1] lg:max-h-[600px] lg:w-full"
         onPointerDown={(e) => {
           startX.current = e.clientX;
           moved.current = false;
@@ -101,17 +101,17 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
               tabIndex={on ? 0 : -1}
               onClick={(e) => moved.current && e.preventDefault()}
               draggable={false}
-              className={`col-start-1 row-start-1 block overflow-hidden transition-opacity duration-[900ms] ease-out ${
+              className={`relative col-start-1 row-start-1 flex flex-col overflow-hidden transition-opacity lg:block duration-[900ms] ease-out ${
                 on ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
               }`}
               style={{ backgroundColor: s.tone }}
             >
               {/*
-                Foto real, nítida y sin "lavar": arriba en móvil, mitad derecha en escritorio.
-                Solo un borde corto se funde con el color del afiche (antes el fundido era muy
-                largo y la foto se veía fantasmal, como un maniquí).
+                Foto completa y nítida: arriba en móvil (horizontal 3:2, se ve todo el tratamiento,
+                no solo la cara) y mitad derecha en escritorio. El borde se desvanece con una
+                máscara sobre la propia foto: así no queda ninguna línea de unión con el color.
               */}
-              <div className="absolute inset-x-0 top-0 h-[56%] overflow-hidden lg:inset-y-0 lg:left-[50%] lg:right-0 lg:h-auto">
+              <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_78%,transparent)] lg:absolute lg:inset-y-0 lg:left-[50%] lg:right-0 lg:aspect-auto lg:w-auto lg:[mask-image:linear-gradient(to_right,transparent,#000_7rem)]">
                 <img
                   src={s.img.src}
                   srcSet={s.img.srcset}
@@ -128,19 +128,10 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
                     on && !reduced ? 'scale-100' : 'scale-[1.03]'
                   }`}
                 />
-                {/* Borde corto de unión con el color del afiche */}
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 lg:hidden"
-                  style={{ background: `linear-gradient(to top, ${s.tone}, ${s.tone}00)` }}
-                />
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 lg:block"
-                  style={{ background: `linear-gradient(to right, ${s.tone}, ${s.tone}00)` }}
-                />
               </div>
 
               {/* Texto del afiche */}
-              <div className="absolute inset-x-0 bottom-0 flex h-[44%] flex-col items-center justify-center px-6 pb-8 text-center text-ink lg:inset-y-0 lg:left-[6%] lg:right-auto lg:h-auto lg:w-[44%] lg:pb-0">
+              <div className="relative flex flex-1 flex-col items-center justify-center px-6 pb-14 pt-2 text-center text-ink lg:absolute lg:inset-y-0 lg:left-[6%] lg:right-auto lg:w-[44%] lg:p-0">
                 {/*
                   Tipografía igual al banner "FILLERS week" de Medi Esthetic:
                   título fino y ancho (Italiana) + palabra en cursiva gruesa encima (Playfair Italic)

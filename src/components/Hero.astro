@@ -2,12 +2,13 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import HeroSlider, { type Slide } from './islands/HeroSlider';
-// Solo fotos propias de LaClinic (versiones sin texto de sus publicaciones).
-import botox from '@/assets/img/services-2.jpg';
-import pielLuminosa from '@/assets/img/hero/piel-luminosa.jpg';
-import hidrofacial from '@/assets/img/hero/hidrofacial.jpg';
-import plasma from '@/assets/img/hero/plasma.jpg';
-import lifting from '@/assets/img/service-1.jpg';
+// Bótox: foto entregada por la clínica. Resto: fotos de tratamiento en el mismo estilo
+// (Unsplash, licencia libre para uso comercial).
+import botox from '@/assets/img/hero/botox.jpg';
+import pielLuminosa from '@/assets/img/hero/nctf.jpg';
+import hidrofacial from '@/assets/img/hero/hydrafacial-tratamiento.jpg';
+import plasma from '@/assets/img/hero/prp-microagujas.jpg';
+import lifting from '@/assets/img/hero/lifting-facial.jpg';
 
 /*
   Afiches de campaña. Para cambiar una campaña basta con editar este arreglo:
@@ -24,9 +25,9 @@ const raw: Raw[] = [
     script: 'natural',
     badge: 'Sin perder tu expresión',
     href: '#toxina-botulinica',
-    alt: 'Paciente con marcación facial antes de su tratamiento con toxina botulínica',
-    pos: '50% 30%',
-    posMobile: '50% 25%',
+    alt: 'Médica aplicando toxina botulínica en la frente de una paciente',
+    pos: '62% 55%',
+    posMobile: '60% 50%',
     tone: '#f5d2ca',
     image: botox,
   },
@@ -37,9 +38,9 @@ const raw: Raw[] = [
     script: 'skin',
     badge: 'Hidratación desde adentro',
     href: '#nctf-vitaminas',
-    alt: 'Paciente con piel luminosa e hidratada tras tratamiento NCTF',
-    pos: '50% 28%',
-    posMobile: '50% 22%',
+    alt: 'Aplicación de cóctel de vitaminas NCTF en el rostro de una paciente',
+    pos: '65% 45%',
+    posMobile: '62% 45%',
     tone: '#ffffff',
     image: pielLuminosa,
   },
@@ -50,9 +51,9 @@ const raw: Raw[] = [
     script: 'profunda',
     badge: 'Piel radiante al instante',
     href: '#hydrafacial',
-    alt: 'Paciente recibiendo tratamiento Hydrafacial en LaClinic',
-    pos: '40% 50%',
-    posMobile: '45% 40%',
+    alt: 'Paciente recibiendo limpieza facial profunda con equipo Hydrafacial',
+    pos: '60% 45%',
+    posMobile: '62% 40%',
     tone: '#f5d2ca',
     image: hidrofacial,
   },
@@ -63,9 +64,9 @@ const raw: Raw[] = [
     script: 'renovada',
     badge: 'Regeneración natural',
     href: '#plasma-rico-en-plaquetas',
-    alt: 'Paciente relajada durante tratamiento de plasma rico en plaquetas',
-    pos: '50% 35%',
-    posMobile: '50% 30%',
+    alt: 'Tratamiento de microagujas con plasma rico en plaquetas',
+    pos: '45% 45%',
+    posMobile: '45% 40%',
     tone: '#ffffff',
     image: plasma,
   },
@@ -76,9 +77,9 @@ const raw: Raw[] = [
     script: 'facial',
     badge: 'Efecto tensor sin cirugía',
     href: '#hifu-lifting',
-    alt: 'Paciente con marcación facial para lifting sin cirugía',
-    pos: '60% 30%',
-    posMobile: '60% 25%',
+    alt: 'Especialista realizando un procedimiento de lifting facial',
+    pos: '50% 40%',
+    posMobile: '50% 35%',
     tone: '#f5d2ca',
     image: lifting,
   },
