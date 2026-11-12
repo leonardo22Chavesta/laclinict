@@ -3,14 +3,15 @@
    Todo el sitio (títulos, preguntas, textos, menú) → Roboto, la misma del menú lateral:
    es la que mejor se lee en celular y en pantalla.
    Solo dentro de los afiches (portada y promociones) se mantiene el estilo de campaña:
-   Italiana (palabra grande) + Playfair Display Italic (cursiva) + Montserrat (recuadro). */
+   Bodoni Moda Italic (palabra grande) + Playfair Display Italic (cursiva) + Montserrat (recuadro). */
 @import "@fontsource/roboto/300.css";
 @import "@fontsource/roboto/400.css";
 @import "@fontsource/roboto/500.css";
 @import "@fontsource/roboto/700.css";
-@import "@fontsource/italiana";
+@import "@fontsource-variable/bodoni-moda/standard-italic.css";
 @import "@fontsource-variable/montserrat";
 @import "@fontsource-variable/playfair-display/wght-italic.css";
+
 
 /* ------------------------------------------------------------------
    LaClinic · Design tokens (v3 — paleta de marca)
@@ -29,8 +30,8 @@
   --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Títulos de sección: misma Roboto (antes Italiana, que se leía muy fina) */
   --font-display: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Solo afiches */
-  --font-poster: "Italiana", ui-serif, Georgia, serif;
+  /* Solo afiches (portada y promociones): Bodoni Moda Italic */
+  --font-poster: "Bodoni Moda Variable", "Bodoni Moda", Didot, Georgia, ui-serif, serif;
   --font-montserrat: "Montserrat Variable", "Montserrat", ui-sans-serif, sans-serif;
   --font-nav: "Roboto", ui-sans-serif, system-ui, sans-serif;
   /* Palabra en cursiva de los afiches (como "week" en el banner de Medi Esthetic) */
@@ -55,6 +56,13 @@
   --color-blush-100: #fcefeb;
   --color-blush-300: #f5d2ca;
   --color-blush-500: #e3a497;
+
+  /* Rosado + dorado de los afiches */
+  --color-rose-700: #9e4f5c;
+  --color-rose-600: #b5656f;
+  /* Dorado champán (como el de Medi Esthetic) */
+  --color-gold-400: #c9a66b;
+  --color-gold-600: #a8834a;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -163,17 +171,15 @@
 }
 
 
-/* Segunda palabra del afiche: degradado vertical, como el dorado de los banners de referencia,
-   pero con la paleta de marca (negro → rosa oscuro). */
-.poster-gradient {
-  background: linear-gradient(180deg, #1b1b1b 0%, #6e4b44 55%, #b9887d 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-inline: 0.06em; /* evita que la cursiva se recorte */
-}
 
 /* Texto blanco sobre foto (afiches de promociones): sombra suave para que se lea */
 .poster-title {
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Bodoni Moda: fija el tamaño óptico "de texto". Si no, en letras grandes el navegador
+   usa la versión de cartel, con trazos finos casi invisibles (la X de BÓTOX). */
+.font-poster {
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
 }

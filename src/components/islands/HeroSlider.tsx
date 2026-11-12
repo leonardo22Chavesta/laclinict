@@ -133,30 +133,31 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
               {/* Texto del afiche */}
               <div className="relative flex flex-1 flex-col items-center justify-center px-6 pb-14 pt-2 text-center text-ink lg:absolute lg:inset-y-0 lg:left-[6%] lg:right-auto lg:w-[44%] lg:p-0">
                 {/*
-                  Tipografía igual al banner "FILLERS week" de Medi Esthetic:
-                  título fino y ancho (Italiana) + palabra en cursiva gruesa encima (Playfair Italic)
-                  + recuadro con letra espaciada (Montserrat) + "Click aquí" (Open Sans).
+                  Estructura fija, igual en todas las campañas (mismos espacios entre líneas):
+                  etiqueta (Montserrat) → título (Bodoni Moda Italic, rosado) → palabra en cursiva
+                  (Playfair Italic, dorado) → recuadro (Montserrat) → "Click aquí".
+                  El título tiene interlineado amplio para que las tildes (BÓTOX) no choquen.
                 */}
-                <p className={`font-montserrat text-[11px] font-medium uppercase tracking-[0.3em] text-graphite-800 transition-all delay-150 duration-700 sm:text-[12px] lg:text-[min(0.85vw,0.8rem)] ${reveal}`}>
+                <p className={`font-montserrat text-[11px] font-medium uppercase tracking-[0.3em] text-rose-700 transition-all delay-150 duration-700 sm:text-[12px] lg:text-[min(0.95vw,0.9rem)] ${reveal}`}>
                   {s.kicker}
                 </p>
                 <p
-                  className={`mt-2 font-poster text-[clamp(3rem,12vw,5rem)] uppercase leading-[0.95] lg:text-[min(7.2vw,8rem)] tracking-[0.02em] text-ink transition-all delay-200 duration-700 ${reveal}`}
+                  className={`text-rose-600 mt-3 px-[0.1em] font-poster font-semibold italic text-[clamp(2.6rem,10.5vw,4.2rem)] uppercase leading-[1.2] lg:mt-[1vw] lg:text-[min(5.6vw,6.2rem)] tracking-[0.01em] transition-all delay-200 duration-700 ${reveal}`}
                 >
                   {s.title}
                 </p>
                 <p
-                  className={`poster-gradient -mt-[0.32em] font-script text-[clamp(2.6rem,10vw,4.2rem)] font-medium italic lowercase leading-[1.05] lg:text-[min(6vw,6.6rem)] transition-all delay-300 duration-700 ${reveal}`}
+                  className={`px-[0.08em] text-gold-600 font-script text-[clamp(2.1rem,8.4vw,3.4rem)] font-medium italic lowercase leading-[1.15] lg:text-[min(4.4vw,4.9rem)] transition-all delay-300 duration-700 ${reveal}`}
                 >
                   {s.script}
                 </p>
                 <p
-                  className={`mt-4 bg-blush-100 px-4 py-2 font-montserrat text-[11px] font-medium uppercase tracking-[0.24em] text-graphite-900 shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-all delay-[400ms] duration-700 sm:px-6 sm:text-[14px] lg:whitespace-nowrap lg:px-[1.6vw] lg:py-[0.55vw] lg:text-[min(1.4vw,1.5rem)] lg:tracking-[0.2em] ${reveal}`}
+                  className={`mt-6 bg-blush-100 px-4 py-2 font-montserrat text-[11px] font-medium uppercase tracking-[0.24em] text-rose-700 shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-all delay-[400ms] duration-700 sm:px-6 sm:text-[14px] lg:mt-[1.8vw] lg:whitespace-nowrap lg:px-[1.6vw] lg:py-[0.55vw] lg:text-[min(1.3vw,1.4rem)] lg:tracking-[0.2em] ${reveal}`}
                 >
                   {s.badge}
                 </p>
                 <p
-                  className={`mt-5 flex items-center gap-2 font-sans text-[13px] uppercase tracking-[0.06em] text-ink transition-all delay-500 duration-700 sm:text-[14px] lg:mt-[2vw] lg:text-[min(1.1vw,1.1rem)] ${reveal}`}
+                  className={`mt-6 flex items-center gap-2 font-sans text-[13px] uppercase tracking-[0.06em] text-rose-700 transition-all delay-500 duration-700 sm:text-[14px] lg:mt-[1.8vw] lg:text-[min(1.1vw,1.1rem)] ${reveal}`}
                 >
                   Click <strong className="font-bold">aquí</strong> para ver más
                   <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" fill="currentColor"><path d="M0 0l16 9-16 9z" /></svg>
@@ -173,11 +174,11 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
             type="button"
             aria-label={dir === 'prev' ? 'Anterior' : 'Siguiente'}
             onClick={() => go(active + (dir === 'prev' ? -1 : 1))}
-            className={`absolute top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-ink opacity-0 shadow-sm backdrop-blur-md transition-all hover:bg-white group-hover/hero:opacity-100 focus-visible:opacity-100 sm:grid ${
-              dir === 'prev' ? 'left-4' : 'right-4'
+            className={`absolute top-1/2 z-20 hidden h-16 w-12 -translate-y-1/2 place-items-center text-white opacity-90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] transition-all hover:scale-110 hover:opacity-100 sm:grid ${
+              dir === 'prev' ? 'left-3' : 'right-3'
             }`}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d={dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
             </svg>
           </button>

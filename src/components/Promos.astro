@@ -29,8 +29,8 @@ const promos = [
     <div class="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:items-end lg:text-left">
       <div>
         <p class="eyebrow">Solo este mes</p>
-        <h2 id="promos-title" class="mt-4 text-[2.25rem] leading-none sm:text-5xl">
-          Promociones <em>del mes</em>
+        <h2 id="promos-title" class="mt-4 px-[0.06em] font-poster italic text-gold-600 text-[2.4rem] font-semibold leading-none sm:text-[3.4rem]">
+          Promociones del mes
         </h2>
       </div>
       <a href={waLink('Hola LaClinic, quiero conocer las promociones del mes.')} data-booking class="btn btn-primary">
@@ -62,9 +62,9 @@ const promos = [
               </span>
               <div class="absolute inset-x-0 bottom-0 p-4 text-center text-white sm:p-7">
                 <p class="font-montserrat text-[9px] font-medium uppercase tracking-[0.25em] text-white/85 sm:text-[11px]">{p.kicker}</p>
-                <p class="poster-title mt-1 font-poster text-[1.9rem] uppercase leading-none sm:text-[2.6rem] lg:text-[2.9rem]">{p.title}</p>
-                <p class="poster-title -mt-1.5 font-script text-[1.45rem] font-medium italic lowercase leading-none text-blush-300 sm:text-[2rem] lg:text-[2.2rem]">{p.script}</p>
-                <p class="mt-4 inline-flex items-center gap-2 border-b border-white/50 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors group-hover:border-white sm:text-[12px]">
+                <p class="poster-title mt-2 px-[0.1em] font-poster text-[1.4rem] font-semibold italic uppercase leading-[1.2] tracking-[0.01em] min-[400px]:text-[1.6rem] text-gold-400 sm:mt-3 sm:text-[2.2rem] lg:text-[2.5rem]">{p.title}</p>
+                <p class="poster-title px-[0.08em] font-script text-[1.3rem] font-medium italic lowercase leading-[1.2] text-gold-400 sm:text-[1.75rem] lg:text-[1.95rem]">{p.script}</p>
+                <p class="mt-4 inline-flex items-center gap-2 border-b sm:mt-5 border-white/50 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors group-hover:border-white sm:text-[12px]">
                   Lo quiero
                   <svg width="10" height="12" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M0 0l16 9-16 9z" /></svg>
                 </p>
