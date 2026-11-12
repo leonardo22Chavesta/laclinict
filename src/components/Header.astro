@@ -20,7 +20,7 @@ const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información so
     <div class="hidden flex-1 flex-col items-end gap-3 xl:flex">
       <!-- Fila 1: acciones rápidas -->
       <div class="flex items-center gap-3">
-        <a href={callMe} data-booking class="inline-flex h-10 items-center rounded-lg bg-ink px-12 font-nav text-[15px] text-white transition-colors hover:bg-graphite-700">¡Te llamamos!</a>
+        <a href={callMe} data-booking class="inline-flex h-10 items-center rounded-lg bg-bronze px-12 font-nav text-[15px] text-white transition-colors hover:bg-bronze-dark">¡Te llamamos!</a>
         <form role="search" class="header-search relative" action="#tratamientos">
           <label for="buscar" class="sr-only">Buscar tratamiento</label>
           <svg class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-graphite-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
@@ -30,7 +30,7 @@ const callMe = waLink('Hola LaClinic, ¿me pueden llamar? Quiero información so
             list="lista-tratamientos"
             placeholder="¿Qué tratamiento buscas?"
             autocomplete="off"
-            class="h-11 w-[17.5rem] rounded-full border border-ink/70 bg-white pl-11 pr-4 font-nav text-[14px] text-ink placeholder:text-graphite-500 focus:border-graphite-700 focus:outline-none"
+            class="h-11 w-[17.5rem] rounded-full border border-bronze/70 bg-white pl-11 pr-4 font-nav text-[14px] text-ink placeholder:text-graphite-500 focus:border-bronze focus:outline-none"
           />
           <datalist id="lista-tratamientos">
             {searchItems.map((s) => <option value={s.name}>{s.cat}</option>)}

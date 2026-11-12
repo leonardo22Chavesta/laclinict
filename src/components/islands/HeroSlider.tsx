@@ -16,7 +16,7 @@ export type Slide = {
   /** object-position en escritorio / móvil */
   pos: string;
   posMobile: string;
-  /** Color base del afiche (se funde con la foto) */
+  /** Fondo del afiche (color o degradado CSS; se funde con la foto) */
   tone: string;
   img: { src: string; srcset: string; width: number; height: number };
 };
@@ -104,18 +104,18 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
               className={`relative col-start-1 row-start-1 flex flex-col overflow-hidden transition-opacity lg:block duration-[900ms] ease-out ${
                 on ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
               }`}
-              style={{ backgroundColor: s.tone }}
+              style={{ background: s.tone }}
             >
               {/*
-                Foto completa y nítida: arriba en móvil (horizontal 3:2, se ve todo el tratamiento,
-                no solo la cara) y mitad derecha en escritorio. El borde se desvanece con una
-                máscara sobre la propia foto: así no queda ninguna línea de unión con el color.
+                Foto arriba en móvil y a la derecha en escritorio. Se funde con el dorado
+                con una transición larga y gradual (máscara en .hero-photo), sin línea de corte,
+                y los blancos de la foto toman el tono del fondo (mix-blend multiply).
               */}
-              <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_78%,transparent)] lg:absolute lg:inset-y-0 lg:left-[50%] lg:right-0 lg:aspect-auto lg:w-auto lg:[mask-image:linear-gradient(to_right,transparent,#000_7rem)]">
+              <div className="hero-photo relative aspect-[3/2] w-full shrink-0 overflow-hidden lg:absolute lg:inset-y-0 lg:left-[36%] lg:right-0 lg:aspect-auto lg:w-auto">
                 <img
                   src={s.img.src}
                   srcSet={s.img.srcset}
-                  sizes="(min-width:1024px) 54vw, 100vw"
+                  sizes="(min-width:1024px) 64vw, 100vw"
                   width={s.img.width}
                   height={s.img.height}
                   alt={s.alt}
@@ -124,7 +124,7 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
                   fetchPriority={i === 0 ? 'high' : 'low'}
                   decoding="async"
                   style={{ ['--pos' as string]: s.pos, ['--pos-m' as string]: s.posMobile }}
-                  className={`h-full w-full object-cover [object-position:var(--pos-m)] lg:[object-position:var(--pos)] transition-transform duration-[6000ms] ease-out ${
+                  className={`h-full w-full object-cover mix-blend-multiply [object-position:var(--pos-m)] lg:[object-position:var(--pos)] transition-transform duration-[6000ms] ease-out ${
                     on && !reduced ? 'scale-100' : 'scale-[1.03]'
                   }`}
                 />
@@ -138,26 +138,26 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
                   (Playfair Italic, dorado) → recuadro (Montserrat) → "Click aquí".
                   El título tiene interlineado amplio para que las tildes (BÓTOX) no choquen.
                 */}
-                <p className={`font-montserrat text-[11px] font-medium uppercase tracking-[0.3em] text-rose-700 transition-all delay-150 duration-700 sm:text-[12px] lg:text-[min(0.95vw,0.9rem)] ${reveal}`}>
+                <p className={`font-montserrat text-[11px] font-medium uppercase tracking-[0.3em] text-ink transition-all delay-150 duration-700 sm:text-[12px] lg:text-[min(0.95vw,0.9rem)] ${reveal}`}>
                   {s.kicker}
                 </p>
                 <p
-                  className={`text-rose-600 mt-3 px-[0.1em] font-poster font-semibold italic text-[clamp(2.6rem,10.5vw,4.2rem)] uppercase leading-[1.2] lg:mt-[1vw] lg:text-[min(5.6vw,6.2rem)] tracking-[0.01em] transition-all delay-200 duration-700 ${reveal}`}
+                  className={`text-gold-sweep mt-3 px-[0.1em] font-poster font-semibold italic text-[clamp(2.6rem,10.5vw,4.2rem)] uppercase leading-[1.2] lg:mt-[1vw] lg:text-[min(5.6vw,6.2rem)] tracking-[0.01em] transition-all delay-200 duration-700 ${reveal}`}
                 >
                   {s.title}
                 </p>
                 <p
-                  className={`px-[0.08em] text-gold-600 font-script text-[clamp(2.1rem,8.4vw,3.4rem)] font-medium italic lowercase leading-[1.15] lg:text-[min(4.4vw,4.9rem)] transition-all delay-300 duration-700 ${reveal}`}
+                  className={`px-[0.08em] font-script text-[clamp(2.4rem,9.5vw,3.8rem)] font-normal italic lowercase leading-[1.05] text-graphite-900 lg:text-[min(5vw,5.6rem)] transition-all delay-300 duration-700 ${reveal}`}
                 >
                   {s.script}
                 </p>
                 <p
-                  className={`mt-6 bg-blush-100 px-4 py-2 font-montserrat text-[11px] font-medium uppercase tracking-[0.24em] text-rose-700 shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-all delay-[400ms] duration-700 sm:px-6 sm:text-[14px] lg:mt-[1.8vw] lg:whitespace-nowrap lg:px-[1.6vw] lg:py-[0.55vw] lg:text-[min(1.3vw,1.4rem)] lg:tracking-[0.2em] ${reveal}`}
+                  className={`mt-6 rounded-full bg-gradient-to-r from-bronze to-[#a8834a] px-5 py-2 font-montserrat text-[11px] font-medium uppercase tracking-[0.2em] text-white shadow-[0_4px_14px_rgba(124,100,64,0.3)] transition-all delay-[400ms] duration-700 sm:px-6 sm:text-[14px] lg:mt-[1.8vw] lg:whitespace-nowrap lg:px-[2vw] lg:py-[0.6vw] lg:text-[min(1.15vw,1.2rem)] lg:tracking-[0.18em] ${reveal}`}
                 >
                   {s.badge}
                 </p>
                 <p
-                  className={`mt-6 flex items-center gap-2 font-sans text-[13px] uppercase tracking-[0.06em] text-rose-700 transition-all delay-500 duration-700 sm:text-[14px] lg:mt-[1.8vw] lg:text-[min(1.1vw,1.1rem)] ${reveal}`}
+                  className={`mt-6 flex items-center gap-2 font-sans text-[13px] uppercase tracking-[0.06em] text-ink transition-all delay-500 duration-700 sm:text-[14px] lg:mt-[1.8vw] lg:text-[min(1.1vw,1.1rem)] ${reveal}`}
                 >
                   Click <strong className="font-bold">aquí</strong> para ver más
                   <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" fill="currentColor"><path d="M0 0l16 9-16 9z" /></svg>
@@ -199,8 +199,8 @@ export default function HeroSlider({ slides, interval = 6000 }: Props) {
                 className="group flex h-7 items-center px-1"
               >
                 <span
-                  className={`relative block h-[3px] overflow-hidden rounded-full bg-ink/20 transition-all duration-500 ${
-                    on ? 'w-10' : 'w-4 group-hover:bg-ink/50'
+                  className={`relative block h-[3px] overflow-hidden rounded-full bg-ink/25 transition-all duration-500 ${
+                    on ? 'w-10' : 'w-4 group-hover:bg-ink/60'
                   }`}
                 >
                   {on && (

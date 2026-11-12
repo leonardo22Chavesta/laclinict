@@ -17,6 +17,17 @@ import lifting from '@/assets/img/hero/lifting-facial.jpg';
 */
 type Raw = Omit<Slide, 'img'> & { image: ImageMetadata };
 
+/*
+  Fondo de los afiches: dorado metálico en tonos champán (bandas de luz verticales,
+  como una lámina de oro cepillado) + un brillo suave detrás del texto para que se lea.
+  Capas, de arriba a abajo: brillo · líneas finas de "cepillado" · bandas metálicas.
+*/
+const GOLD_BG = [
+  'radial-gradient(ellipse 42% 62% at 27% 48%, rgba(255,251,243,0.85) 0%, rgba(255,251,243,0.35) 55%, transparent 80%)',
+  'repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 3px)',
+  'linear-gradient(90deg, #dcbc86 0%, #f1dfbd 9%, #e4c896 18%, #f8ecd4 30%, #ead3a8 42%, #f5e6c9 52%, #e0c18c 64%, #f3e2c1 76%, #d9b67c 88%, #ecd5aa 100%)',
+].join(', ');
+
 const raw: Raw[] = [
   {
     id: 'botox',
@@ -28,7 +39,7 @@ const raw: Raw[] = [
     alt: 'Médica aplicando toxina botulínica en la frente de una paciente',
     pos: '62% 55%',
     posMobile: '60% 50%',
-    tone: '#f5d2ca',
+    tone: GOLD_BG,
     image: botox,
   },
   {
@@ -41,7 +52,7 @@ const raw: Raw[] = [
     alt: 'Aplicación de cóctel de vitaminas NCTF en el rostro de una paciente',
     pos: '65% 45%',
     posMobile: '62% 45%',
-    tone: '#ffffff',
+    tone: GOLD_BG,
     image: pielLuminosa,
   },
   {
@@ -54,7 +65,7 @@ const raw: Raw[] = [
     alt: 'Paciente recibiendo limpieza facial profunda con equipo Hydrafacial',
     pos: '60% 45%',
     posMobile: '62% 40%',
-    tone: '#f5d2ca',
+    tone: GOLD_BG,
     image: hidrofacial,
   },
   {
@@ -67,7 +78,7 @@ const raw: Raw[] = [
     alt: 'Tratamiento de microagujas con plasma rico en plaquetas',
     pos: '45% 45%',
     posMobile: '45% 40%',
-    tone: '#ffffff',
+    tone: GOLD_BG,
     image: plasma,
   },
   {
@@ -80,7 +91,7 @@ const raw: Raw[] = [
     alt: 'Especialista realizando un procedimiento de lifting facial',
     pos: '50% 40%',
     posMobile: '50% 35%',
-    tone: '#f5d2ca',
+    tone: GOLD_BG,
     image: lifting,
   },
 ];
