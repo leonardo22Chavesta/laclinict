@@ -59,7 +59,7 @@ export default function MobileMenu({ items, phone, phoneHref, waHref, logoSrc }:
                 className="flex items-center justify-between py-4 font-nav text-[1.35rem] leading-tight text-ink"
               >
                 <span className="flex items-center gap-4">
-                  <span className="h-1.5 w-1.5 rotate-45 bg-blush-500" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 rotate-45 bg-gold-400" aria-hidden="true" />
                   {item.label}
                 </span>
                 <IconArrow size={20} className="text-graphite-700" />

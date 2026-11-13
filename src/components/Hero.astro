@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import HeroSlider, { type Slide } from './islands/HeroSlider';
+import HeroSlider, { type Slide, type SlideImg } from './islands/HeroSlider';
 // Bótox: foto entregada por la clínica. Resto: fotos de tratamiento en el mismo estilo
 // (Unsplash, licencia libre para uso comercial).
 import botox from '@/assets/img/hero/botox.jpg';
@@ -11,22 +11,28 @@ import plasma from '@/assets/img/hero/prp-microagujas.jpg';
 import lifting from '@/assets/img/hero/lifting-facial.jpg';
 
 /*
-  Afiches de campaña. Para cambiar una campaña basta con editar este arreglo:
-  título grande + palabra en cursiva + recuadro, igual que un flyer de redes.
-  `href` apunta al tratamiento (el explorador lo abre y lo resalta).
-*/
-type Raw = Omit<Slide, 'img'> & { image: ImageMetadata };
+  ──────────────────────────────────────────────────────────────────────────
+  BANNERS DEL CARRUSEL — cómo cambiar las fotos
+  ──────────────────────────────────────────────────────────────────────────
+  Cada banner es UNA foto completa a todo el ancho (object-fit: cover). La persona
+  debe estar integrada en su propio fondo (foto natural de cabina, luz cálida),
+  NO un recorte sobre un color plano.
 
-/*
-  Fondo de los afiches: dorado metálico en tonos champán (bandas de luz verticales,
-  como una lámina de oro cepillado) + un brillo suave detrás del texto para que se lea.
-  Capas, de arriba a abajo: brillo · líneas finas de "cepillado" · bandas metálicas.
+  Dónde van:   src/assets/img/hero/   (Astro las convierte a WebP + srcset)
+  Escritorio:  2400 × 840 px (proporción ≈ 2.86:1), JPG calidad 80, < 600 KB.
+               Persona en el 55 % DERECHO; el 40 % izquierdo con fondo limpio
+               (pared, desenfoque), porque ahí va el texto.
+  Celular:     1080 × 1350 px (4:5) en `imageMobile` (opcional; si no se pone,
+               se recorta la de escritorio con `posMobile`). Persona en la mitad
+               SUPERIOR; la mitad inferior lleva el texto.
+
+  `pos` / `posMobile`: punto de la foto que queda siempre visible (object-position).
+  `theme`: 'dark'  → texto marrón/dorado sobre velo marfil (fotos claras)
+           'light' → texto blanco sobre velo marrón cálido (fotos oscuras o de color)
+  `href` apunta al tratamiento (el explorador lo abre y lo resalta).
+  ──────────────────────────────────────────────────────────────────────────
 */
-const GOLD_BG = [
-  'radial-gradient(ellipse 42% 62% at 27% 48%, rgba(255,251,243,0.85) 0%, rgba(255,251,243,0.35) 55%, transparent 80%)',
-  'repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 3px)',
-  'linear-gradient(90deg, #dcbc86 0%, #f1dfbd 9%, #e4c896 18%, #f8ecd4 30%, #ead3a8 42%, #f5e6c9 52%, #e0c18c 64%, #f3e2c1 76%, #d9b67c 88%, #ecd5aa 100%)',
-].join(', ');
+type Raw = Omit<Slide, 'img' | 'imgMobile'> & { image: ImageMetadata; imageMobile?: ImageMetadata };
 
 const raw: Raw[] = [
   {
@@ -37,9 +43,9 @@ const raw: Raw[] = [
     badge: 'Sin perder tu expresión',
     href: '#toxina-botulinica',
     alt: 'Médica aplicando toxina botulínica en la frente de una paciente',
-    pos: '62% 55%',
-    posMobile: '60% 50%',
-    tone: GOLD_BG,
+    pos: '50% 58%',
+    posMobile: '66% 50%',
+    theme: 'dark',
     image: botox,
   },
   {
@@ -50,9 +56,9 @@ const raw: Raw[] = [
     badge: 'Hidratación desde adentro',
     href: '#nctf-vitaminas',
     alt: 'Aplicación de cóctel de vitaminas NCTF en el rostro de una paciente',
-    pos: '65% 45%',
+    pos: '50% 45%',
     posMobile: '62% 45%',
-    tone: GOLD_BG,
+    theme: 'dark',
     image: pielLuminosa,
   },
   {
@@ -63,9 +69,9 @@ const raw: Raw[] = [
     badge: 'Piel radiante al instante',
     href: '#hydrafacial',
     alt: 'Paciente recibiendo limpieza facial profunda con equipo Hydrafacial',
-    pos: '60% 45%',
+    pos: '50% 45%',
     posMobile: '62% 40%',
-    tone: GOLD_BG,
+    theme: 'dark',
     image: hidrofacial,
   },
   {
@@ -76,9 +82,9 @@ const raw: Raw[] = [
     badge: 'Regeneración natural',
     href: '#plasma-rico-en-plaquetas',
     alt: 'Tratamiento de microagujas con plasma rico en plaquetas',
-    pos: '45% 45%',
+    pos: '50% 45%',
     posMobile: '45% 40%',
-    tone: GOLD_BG,
+    theme: 'dark',
     image: plasma,
   },
   {
@@ -91,24 +97,30 @@ const raw: Raw[] = [
     alt: 'Especialista realizando un procedimiento de lifting facial',
     pos: '50% 40%',
     posMobile: '50% 35%',
-    tone: GOLD_BG,
+    theme: 'dark',
     image: lifting,
   },
 ];
 
+const toImg = async (src: ImageMetadata, wanted: number[]): Promise<SlideImg> => {
+  // Nunca ampliar: solo los anchos que la foto original tiene
+  const fit = wanted.filter((w) => w <= src.width);
+  const widths = fit.length ? fit : [src.width];
+  const img = await getImage({ src, widths, format: 'webp', width: widths[widths.length - 1] });
+  return {
+    src: img.src,
+    srcset: img.srcSet.attribute,
+    width: Number(img.attributes.width ?? src.width),
+    height: Number(img.attributes.height ?? src.height),
+  };
+};
+
 const slides: Slide[] = await Promise.all(
-  raw.map(async ({ image, ...s }) => {
-    const img = await getImage({ src: image, widths: [640, 960, 1280, 1600], format: 'webp', width: 1600 });
-    return {
-      ...s,
-      img: {
-        src: img.src,
-        srcset: img.srcSet.attribute,
-        width: Number(img.attributes.width ?? image.width),
-        height: Number(img.attributes.height ?? image.height),
-      },
-    };
-  }),
+  raw.map(async ({ image, imageMobile, ...s }) => ({
+    ...s,
+    img: await toImg(image, [640, 960, 1280, 1600, 2000]),
+    imgMobile: imageMobile ? await toImg(imageMobile, [480, 720, 1080]) : undefined,
+  })),
 );
 ---
 

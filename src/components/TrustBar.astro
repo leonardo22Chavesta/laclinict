@@ -3,12 +3,12 @@ import Icon, { type IconName } from './Icon.astro';
 import { site } from '@/data/site';
 
 const items: { icon: IconName; title: string; sub: string }[] = [
-  { icon: 'stethoscope', title: 'Médicas', sub: 'colegiadas' },
+  { icon: 'stethoscope', title: 'Médicos', sub: 'colegiados' },
   { icon: 'shield', title: 'Productos con', sub: 'registro sanitario' },
   { icon: 'spark', title: 'Tecnología', sub: 'avanzada' },
   { icon: 'scan', title: 'Evaluación', sub: 'personalizada' },
   { icon: 'user', title: 'Resultados', sub: 'naturales' },
-  { icon: 'flask', title: 'Protocolos de', sub: 'bioseguridad' },
+  { icon: 'flask', title: 'Protocolo de', sub: 'bioseguridad' },
 ];
 ---
 
@@ -31,7 +31,7 @@ const items: { icon: IconName; title: string; sub: string }[] = [
                   <br />
                   <strong class="font-medium">{it.sub}</strong>
                 </p>
-                <span class="ml-6 h-1.5 w-1.5 rotate-45 bg-blush-300" aria-hidden="true" />
+                <span class="ml-6 h-1.5 w-1.5 rotate-45 bg-gold-400" aria-hidden="true" />
               </li>
             ))}
           </ul>
@@ -45,10 +45,10 @@ const items: { icon: IconName; title: string; sub: string }[] = [
   <div class="container-x py-12 text-center xl:grid xl:grid-cols-12 xl:items-center xl:gap-14 xl:py-10 xl:text-left">
     <div class="xl:col-span-4">
       <h1 id="clinic-title" class="text-[1.75rem] leading-[1.25] sm:text-4xl xl:text-[1.9rem] 2xl:text-[2.15rem]">
-        Dermatología y medicina estética en <em>{site.city}</em>
+        Dermatología estética y láser en <em>{site.city}</em>
       </h1>
       <p class="mx-auto mt-3 max-w-xl text-graphite-700 xl:mt-4 xl:text-[15px] xl:leading-relaxed">
-        Estética, láser, cuero cabelludo, cabello y uñas, siempre con criterio médico.
+        Rostro, piel, cuerpo, cabello y uñas
       </p>
     </div>
 

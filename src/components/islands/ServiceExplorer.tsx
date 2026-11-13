@@ -170,7 +170,7 @@ export default function ServiceExplorer({ categories, waBase }: Props) {
             ))}
             {/* Tarjeta de orientación: completa la última fila del grid */}
             <li
-              className={`flex flex-col justify-between gap-6 rounded-2xl bg-blush-100 p-7 sm:p-9 ${SM_SPAN[2 - (c.services.length % 2)]} ${
+              className={`flex flex-col justify-between gap-6 rounded-2xl bg-gold-100 p-7 sm:p-9 ${SM_SPAN[2 - (c.services.length % 2)]} ${
                 LG_SPAN[3 - (c.services.length % 3)]
               }`}
             >

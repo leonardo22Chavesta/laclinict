@@ -1,33 +1,44 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon, { type IconName } from './Icon.astro';
 // Solo fotos propias de LaClinic.
+import faciales from '@/assets/img/hero/botox.jpg';
 import hidrofacial from '@/assets/img/hero/hidrofacial.jpg';
-import lifting from '@/assets/img/service-1.jpg';
-import pielLuminosa from '@/assets/img/hero/piel-luminosa.jpg';
 import secuelas from '@/assets/img/medicina-secuelas.jpg';
+import manchas from '@/assets/img/medicina-imperfecciones.jpg';
+import capilar from '@/assets/img/capilares-cabello.jpg';
+import unas from '@/assets/img/medicina-onicomicosis.jpg';
 import teslaformer from '@/assets/img/corporales-teslaformer.jpg';
 import depilacion from '@/assets/img/capilares-depi.jpg';
-import manchas from '@/assets/img/medicina-imperfecciones.jpg';
-import laser from '@/assets/img/medicina-depilacion.jpg';
-import unas from '@/assets/img/medicina-onicomicosis.jpg';
 
 /*
-  Accesos directos: un toque y llegas al tratamiento.
-  `zoom` + `origin` acercan la parte de la foto sin texto en las piezas que vienen de redes.
+  Accesos directos: un toque y llegas al tratamiento (el explorador abre la categoría
+  y resalta el servicio). `zoom` + `origin` acercan la parte de la foto sin texto en
+  las piezas que vienen de redes.
+  Si una categoría aún no tiene foto (`img: null`) se muestra un círculo dorado con
+  su ícono. Para poner la foto: guárdala en src/assets/img/quick/ (cuadrada, mín. 400×400),
+  impórtala arriba y reemplaza `null` por la variable.
 */
-const items = [
-  { label: 'Limpiezas', href: '#hydrafacial', img: hidrofacial, origin: '35% 50%', zoom: 1 },
-  { label: 'Rejuvenecimiento', href: '#cat-facial', img: lifting, origin: '65% 30%', zoom: 1 },
-  { label: 'Vitaminas', href: '#nctf-vitaminas', img: pielLuminosa, origin: '50% 25%', zoom: 1 },
-  { label: 'Acné', href: '#tratamiento-acne', img: secuelas, origin: '35% 40%', zoom: 1.6 },
-  { label: 'Manchas', href: '#manchas-e-imperfecciones', img: manchas, origin: '48% 42%', zoom: 1.8 },
-  { label: 'Corporales', href: '#cat-corporal', img: teslaformer, origin: '62% 65%', zoom: 2 },
-  { label: 'Depilación', href: '#depilacion-laser', img: depilacion, origin: '55% 40%', zoom: 1.7 },
-  { label: 'Láser', href: '#cat-laser-bienestar', img: laser, origin: '68% 40%', zoom: 2 },
-  { label: 'Uñas', href: '#onicomicosis', img: unas, origin: '48% 70%', zoom: 2.2 },
+type Item = { label: string; href: string; img: ImageMetadata | null; icon: IconName; origin?: string; zoom?: number };
+
+const items: Item[] = [
+  // Bótox + ácido hialurónico + bioestimuladores + lifting
+  { label: 'Tratamientos faciales', href: '#cat-facial', img: faciales, icon: 'spark', origin: '60% 45%', zoom: 1.5 },
+  { label: 'Limpiezas faciales', href: '#hydrafacial', img: hidrofacial, icon: 'spark', origin: '35% 50%', zoom: 1 },
+  // TODO foto: vitaminas endovenosas (sueroterapia / vía IV)
+  { label: 'Vitaminas', href: '#revitalizacion-con-vitaminas', img: null, icon: 'flask' },
+  { label: 'Acné', href: '#tratamiento-acne', img: secuelas, icon: 'spark', origin: '35% 40%', zoom: 1.6 },
+  { label: 'Manchas', href: '#manchas-e-imperfecciones', img: manchas, icon: 'spark', origin: '48% 42%', zoom: 1.8 },
+  { label: 'Capilar', href: '#tratamiento-capilar', img: capilar, icon: 'spark', origin: '62% 40%', zoom: 1.6 },
+  { label: 'Uñas', href: '#onicomicosis', img: unas, icon: 'spark', origin: '48% 70%', zoom: 2.2 },
+  { label: 'Corporales', href: '#cat-corporal', img: teslaformer, icon: 'spark', origin: '62% 65%', zoom: 2 },
+  // TODO foto: láser (rejuvenecimiento / CO₂ / láser facial, no depilación)
+  { label: 'Láser', href: '#cat-laser-bienestar', img: null, icon: 'pulse' },
+  { label: 'Depilación láser', href: '#depilacion-laser', img: depilacion, icon: 'spark', origin: '55% 40%', zoom: 1.7 },
 ];
 
-const arrow = 'grid h-9 w-9 place-items-center rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(0,0,0,0.14)] ring-1 ring-graphite-100 transition-opacity duration-300';
+const arrow = 'grid h-9 w-9 place-items-center rounded-full bg-white text-ink shadow-[0_2px_10px_rgba(74,56,38,0.16)] ring-1 ring-gold-200 transition-opacity duration-300';
 ---
 
 <section aria-labelledby="quick-title" class="py-14 sm:py-16">
@@ -36,33 +47,43 @@ const arrow = 'grid h-9 w-9 place-items-center rounded-full bg-white text-ink sh
       ¿Qué quieres tratar hoy?
     </h2>
     <!-- Pista de deslizamiento: solo cuando la fila no entra completa (celular / tablet) -->
-    <p class="quick-hint mt-2 flex transition-opacity duration-500 items-center justify-center gap-1.5 text-[12px] text-graphite-700 lg:hidden" aria-hidden="true">
+    <p class="quick-hint mt-2 flex transition-opacity duration-500 items-center justify-center gap-1.5 text-[12px] text-graphite-700 xl:hidden" aria-hidden="true">
       Desliza para ver más
       <svg class="quick-nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
     </p>
 
-    <div class="quick-carousel relative mt-6 lg:mt-8">
+    <!--
+      10 categorías: fila deslizable en celular y tablet; desde xl (1280px) una sola
+      fila de 10 columnas iguales, sin scroll.
+    -->
+    <div class="quick-carousel relative mt-6 xl:mt-8">
       <ul
-        class="quick-track -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto scroll-smooth px-4 pb-2 [scrollbar-width:none] sm:gap-7 lg:mx-0 lg:justify-between lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+        class="quick-track -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto scroll-smooth px-4 pb-2 [scrollbar-width:none] sm:gap-6 xl:mx-0 xl:grid xl:grid-cols-10 xl:gap-3 xl:overflow-visible xl:px-0 [&::-webkit-scrollbar]:hidden"
         aria-label="Accesos rápidos a tratamientos"
       >
         {
           items.map((it) => (
             <li class="shrink-0 snap-start">
-              <a href={it.href} class="group flex w-[96px] flex-col items-center text-center sm:w-28">
-                <span class="block rounded-full p-[3px] ring-1 ring-graphite-200 transition-all duration-300 group-hover:ring-2 group-hover:ring-graphite-700 group-active:scale-95">
-                  <span class="block aspect-square w-[84px] overflow-hidden rounded-full sm:w-[104px]">
-                    <Image
-                      src={it.img}
-                      alt=""
-                      widths={[240, 400]}
-                      sizes="208px"
-                      class="h-full w-full object-cover"
-                      style={`object-position:${it.origin};transform:scale(${it.zoom});transform-origin:${it.origin}`}
-                    />
+              <a href={it.href} class="group flex w-[92px] flex-col items-center text-center sm:w-28 xl:w-full">
+                <span class="block rounded-full p-[3px] ring-1 ring-gold-300 transition-all duration-300 group-hover:ring-2 group-hover:ring-gold-700 group-active:scale-95">
+                  <span class="block aspect-square w-[84px] overflow-hidden rounded-full sm:w-[104px] xl:w-[96px] 2xl:w-[104px]">
+                    {it.img ? (
+                      <Image
+                        src={it.img}
+                        alt=""
+                        widths={[240, 400]}
+                        sizes="208px"
+                        class="h-full w-full object-cover"
+                        style={`object-position:${it.origin};transform:scale(${it.zoom});transform-origin:${it.origin}`}
+                      />
+                    ) : (
+                      <span class="gold-placeholder grid h-full w-full place-items-center text-gold-700" data-placeholder="falta-foto">
+                        <Icon name={it.icon} size={34} stroke={1.1} />
+                      </span>
+                    )}
                   </span>
                 </span>
-                <span class="mt-3 text-[13px] font-medium leading-tight text-ink sm:text-[14px]">{it.label}</span>
+                <span class="mt-3 min-h-[2.5em] text-[13px] font-medium leading-tight text-ink sm:text-[14px]">{it.label}</span>
               </a>
             </li>
           ))
@@ -70,12 +91,12 @@ const arrow = 'grid h-9 w-9 place-items-center rounded-full bg-white text-ink sh
       </ul>
 
       <!-- Bordes que se desvanecen + flechas (se ocultan solas al llegar al inicio / final) -->
-      <div class="quick-fade-l pointer-events-none absolute inset-y-0 -left-4 w-12 bg-gradient-to-r from-paper to-transparent opacity-0 transition-opacity duration-300 lg:hidden"></div>
-      <div class="quick-fade-r pointer-events-none absolute inset-y-0 -right-4 w-14 bg-gradient-to-l from-paper to-transparent transition-opacity duration-300 lg:hidden"></div>
-      <button type="button" data-dir="-1" aria-label="Ver tratamientos anteriores" class={`quick-prev absolute -left-1 top-[42px] z-10 -translate-y-1/2 opacity-0 pointer-events-none sm:top-[55px] lg:hidden ${arrow}`}>
+      <div class="quick-fade-l pointer-events-none absolute inset-y-0 -left-4 w-12 bg-gradient-to-r from-paper to-transparent opacity-0 transition-opacity duration-300 xl:hidden"></div>
+      <div class="quick-fade-r pointer-events-none absolute inset-y-0 -right-4 w-14 bg-gradient-to-l from-paper to-transparent transition-opacity duration-300 xl:hidden"></div>
+      <button type="button" data-dir="-1" aria-label="Ver tratamientos anteriores" class={`quick-prev absolute -left-1 top-[45px] z-10 -translate-y-1/2 opacity-0 pointer-events-none sm:top-[55px] xl:hidden ${arrow}`}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
-      <button type="button" data-dir="1" aria-label="Ver más tratamientos" class={`quick-next absolute -right-1 top-[42px] z-10 -translate-y-1/2 sm:top-[55px] lg:hidden ${arrow}`}>
+      <button type="button" data-dir="1" aria-label="Ver más tratamientos" class={`quick-next absolute -right-1 top-[45px] z-10 -translate-y-1/2 sm:top-[55px] xl:hidden ${arrow}`}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>

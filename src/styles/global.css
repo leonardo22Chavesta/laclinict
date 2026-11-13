@@ -2,8 +2,8 @@
 /* Tipografía
    Todo el sitio (títulos, preguntas, textos, menú) → Roboto, la misma del menú lateral:
    es la que mejor se lee en celular y en pantalla.
-   Solo dentro de los afiches (portada y promociones) se mantiene el estilo de campaña:
-   Bodoni Moda Italic (palabra grande) + Playfair Display Italic (cursiva) + Montserrat (recuadro). */
+   Afiches de Promociones: Bodoni Moda Italic + Playfair Display Italic + Montserrat.
+   Carrusel principal: Cormorant Garamond (serif fina y elegante) + Playfair Italic. */
 @import "@fontsource/roboto/300.css";
 @import "@fontsource/roboto/400.css";
 @import "@fontsource/roboto/500.css";
@@ -11,36 +11,45 @@
 @import "@fontsource-variable/bodoni-moda/standard-italic.css";
 @import "@fontsource-variable/montserrat";
 @import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource-variable/cormorant-garamond/wght.css";
 
 
 /* ------------------------------------------------------------------
-   LaClinic · Design tokens (v3 — paleta de marca)
-   Base BLANCA. Colores de marca:
-     #ffffff  fondo principal (prioridad)
-     #f5d2ca  rosa blush: acentos, recuadros, bandas suaves
-     #4a3826  marrón oscuro: texto y footer (reemplaza al negro)
-     #7c6440  bronce: botones y detalles
+   LaClinic · Design tokens (v4 — paleta dorada / champán)
+   Referencia de estilo: mediesthetic.pe. Base BLANCA, acentos dorados,
+   sin rosados y sin negros. Para ajustar la marca basta con cambiar los
+   valores de este bloque (Tailwind genera bg-*, text-*, border-*, etc.).
+     #ffffff        fondo principal (prioridad)
+     gold-50…300    champán claro: bandas suaves, recuadros, bloques
+     gold-400/600   dorado de los afiches (Promociones del mes)
+     gold-700/800   dorado oscuro: botones y hover
+     ink #4a3826    marrón oscuro: texto (reemplaza al negro)
    Contrastes verificados (WCAG):
-     ink         #4a3826 on white      11.6:1  AAA
-     graphite-700 #6b5843 on white      6.9:1  AA  (texto secundario)
-     white       on ink                11.6:1  AAA (footer)
-     blush-500   #e3a497 → solo decoración, nunca texto sobre blanco
+     ink          #4a3826 on white    11.1:1  AAA
+     graphite-700 #6b5843 on white     6.8:1  AA  (texto secundario)
+     white on gold-700 #8a6a38         5.0:1  AA  (botones)
+     ink on gold-200 #eedfc2           8.0:1  AAA (bloques champán)
+     gold-300…500 → solo decoración, nunca texto sobre blanco
    ------------------------------------------------------------------ */
 @theme {
   --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Títulos de sección: misma Roboto (antes Italiana, que se leía muy fina) */
   --font-display: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Solo afiches (portada y promociones): Bodoni Moda Italic */
+  /* Solo afiches de Promociones: Bodoni Moda Italic */
   --font-poster: "Bodoni Moda Variable", "Bodoni Moda", Didot, Georgia, ui-serif, serif;
+  /* Títulos del carrusel principal: serif fina y elegante */
+  --font-hero: "Cormorant Garamond Variable", "Cormorant Garamond", "Playfair Display", Georgia, ui-serif, serif;
   --font-montserrat: "Montserrat Variable", "Montserrat", ui-sans-serif, sans-serif;
   --font-nav: "Roboto", ui-sans-serif, system-ui, sans-serif;
   /* Palabra en cursiva de los afiches (como "week" en el banner de Medi Esthetic) */
   --font-script: "Playfair Display Variable", "Playfair Display", ui-serif, Georgia, serif;
 
+  /* Texto: marrón oscuro / dorado oscuro, nunca negro puro */
   --color-ink: #4a3826;
   --color-paper: #ffffff;
-  --color-cream: #fef7f5;
   --color-white: #ffffff;
+  /* Marfil muy suave (fondo de pestañas, pie del menú móvil) */
+  --color-cream: #fbf8f2;
 
   /* Neutros cálidos derivados del marrón #4a3826 (antes grises/negros) */
   --color-graphite-50: #faf7f3;
@@ -51,21 +60,20 @@
   --color-graphite-800: #4a3826;
   --color-graphite-900: #3a2b1c;
 
-  /* Rosa de marca #f5d2ca y sus tintes */
-  --color-blush-50: #fef9f8;
-  --color-blush-100: #fcefeb;
-  --color-blush-300: #f5d2ca;
-  --color-blush-500: #e3a497;
+  /* Escala dorada / champán (reemplaza al antiguo rosado "blush") */
+  --color-gold-50: #fcf9f3;
+  --color-gold-100: #f7efe0;
+  --color-gold-200: #eedfc2;
+  --color-gold-300: #e0c79a;
+  --color-gold-400: #c9a66b; /* títulos de las tarjetas de Promociones */
+  --color-gold-500: #b8955c;
+  --color-gold-600: #a8834a; /* título "Promociones del mes" */
+  --color-gold-700: #8a6a38; /* botones (texto blanco) */
+  --color-gold-800: #6e5229; /* hover de botones */
 
-  /* Rosado + dorado de los afiches */
-  --color-rose-700: #9e4f5c;
-  --color-rose-600: #b5656f;
-  /* Dorado champán (como el de Medi Esthetic) */
-  --color-bronze: #7c6440;      /* reemplaza al negro en botones y detalles */
-  --color-bronze-dark: #65512f; /* hover */
-  --color-espresso: #2b2017;    /* fondos oscuros (footer): marrón casi negro */
-  --color-gold-400: #c9a66b;
-  --color-gold-600: #a8834a;
+  /* Alias semánticos usados por botones y detalles */
+  --color-bronze: var(--color-gold-700);
+  --color-bronze-dark: var(--color-gold-800);
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -121,7 +129,7 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
-  ::selection { background: var(--color-blush-300); color: var(--color-ink); }
+  ::selection { background: var(--color-gold-200); color: var(--color-ink); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -138,37 +146,47 @@
   }
   .eyebrow::before {
     content: "";
-    @apply block h-px w-8 bg-graphite-500;
+    @apply block h-px w-8 bg-gold-500;
   }
 
   /* Botones rectos y sobrios, como los de Medi Esthetic */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-7 py-3 font-sans text-[13px] font-semibold transition-all duration-300;
   }
-  .btn-primary { @apply bg-bronze text-white hover:bg-bronze-dark; }
-  .btn-outline { @apply border border-graphite-800/60 text-ink hover:border-graphite-800 hover:bg-graphite-50; }
-  .btn-light { @apply bg-paper text-ink hover:bg-blush-100; }
+  /* Dorado "tornasol": brillo metálico que se desplaza al pasar el mouse.
+     El tono más claro del degradado (#9a7841) mantiene 4:1 con el texto blanco. */
+  .btn-primary {
+    @apply text-white;
+    background-color: var(--color-gold-700);
+    background-image: linear-gradient(110deg, var(--color-gold-800) 0%, var(--color-gold-700) 32%, #9a7841 50%, var(--color-gold-700) 68%, var(--color-gold-800) 100%);
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    box-shadow: 0 6px 18px -8px rgba(138, 106, 56, 0.55);
+  }
+  .btn-primary:hover { background-position: 100% 50%; }
+  .btn-outline { @apply border border-gold-700/60 text-ink hover:border-gold-700 hover:bg-gold-50; }
+  .btn-light { @apply bg-paper text-ink hover:bg-gold-100; }
   .btn-ghost-light { @apply border border-paper/50 text-paper hover:border-paper hover:bg-paper/10; }
 
   /* Enlace editorial con subrayado fino */
   .link-soft {
-    @apply inline-flex items-center gap-2 text-[15px] font-medium text-graphite-800 underline decoration-graphite-200 decoration-1 underline-offset-[6px] transition-colors hover:text-ink hover:decoration-blush-500;
+    @apply inline-flex items-center gap-2 text-[15px] font-medium text-graphite-800 underline decoration-gold-300 decoration-1 underline-offset-[6px] transition-colors hover:text-ink hover:decoration-gold-600;
   }
 
   /* Rombo del logo como motivo gráfico */
   .diamond {
-    @apply pointer-events-none absolute rounded-3xl bg-blush-300;
+    @apply pointer-events-none absolute rounded-3xl bg-gold-200;
     transform: rotate(45deg);
   }
 
-  /* Imagen con bloque blush desplazado detrás */
+  /* Imagen con bloque champán desplazado detrás */
   .photo-offset { position: relative; isolation: isolate; }
   .photo-offset::before {
     content: "";
     position: absolute;
     inset: 1.25rem -1.25rem -1.25rem 1.25rem;
     border-radius: var(--radius-2xl);
-    background: var(--color-blush-300);
+    background: var(--color-gold-200);
     z-index: -1;
   }
 }
@@ -187,23 +205,38 @@
   font-variation-settings: "opsz" 11;
 }
 
-/* Banner principal: título con degradado de marrón oscuro a dorado (izquierda → derecha) */
-.text-gold-sweep {
-  background: linear-gradient(90deg, #3a2b1c 0%, #6b5233 40%, #94723f 75%, #a8834a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Fondo champán "tornasol" para bloques destacados: reflejos dorados suaves */
+.bg-gold-sheen {
+  background-color: var(--color-gold-100);
+  background-image: linear-gradient(115deg, #f7efe0 0%, #eedfc2 28%, #fbf6ec 52%, #ead8b6 78%, #f5ead6 100%);
 }
 
-/* Foto del banner: se desvanece hacia el dorado de forma muy gradual (muchos pasos
-   de opacidad), así no se nota ninguna línea donde empieza la foto. */
-.hero-photo {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.32) 82%, rgba(0,0,0,0.1) 92%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.32) 82%, rgba(0,0,0,0.1) 92%, transparent 100%);
+/* Placeholder dorado para accesos rápidos sin foto todavía */
+.gold-placeholder {
+  background-image: radial-gradient(circle at 30% 25%, #fbf6ec 0%, #eedfc2 45%, #d9bd8b 100%);
+}
+
+/* ------------------------------------------------------------------
+   Carrusel principal: la foto ocupa TODO el banner (object-fit: cover) y un
+   velo suave asegura la lectura del texto. Así la persona queda integrada al
+   fondo en vez de verse como un recorte pegado.
+     .hero-veil-light → texto blanco (velo marrón cálido, nunca negro)
+     .hero-veil-dark  → texto marrón/dorado (velo marfil)
+   Móvil: el velo sube desde abajo (el texto va abajo).
+   Escritorio: el velo entra desde la izquierda (el texto va a la izquierda).
+   ------------------------------------------------------------------ */
+.hero-veil-light {
+  background: linear-gradient(to top, rgba(43, 32, 23, 0.78) 0%, rgba(43, 32, 23, 0.5) 34%, rgba(43, 32, 23, 0.12) 58%, rgba(43, 32, 23, 0) 70%);
+}
+.hero-veil-dark {
+  background: linear-gradient(to top, rgba(252, 249, 243, 0.96) 0%, rgba(252, 249, 243, 0.78) 36%, rgba(252, 249, 243, 0.2) 60%, rgba(252, 249, 243, 0) 72%);
 }
 @media (min-width: 1024px) {
-  .hero-photo {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.04) 8%, rgba(0,0,0,0.14) 16%, rgba(0,0,0,0.3) 24%, rgba(0,0,0,0.5) 32%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.9) 48%, #000 56%);
-    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.04) 8%, rgba(0,0,0,0.14) 16%, rgba(0,0,0,0.3) 24%, rgba(0,0,0,0.5) 32%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.9) 48%, #000 56%);
+  .hero-veil-light {
+    background: linear-gradient(to right, rgba(43, 32, 23, 0.66) 0%, rgba(43, 32, 23, 0.46) 30%, rgba(43, 32, 23, 0.14) 52%, rgba(43, 32, 23, 0) 66%);
+  }
+  .hero-veil-dark {
+    background: linear-gradient(to right, rgba(252, 249, 243, 0.94) 0%, rgba(252, 249, 243, 0.78) 30%, rgba(252, 249, 243, 0.25) 52%, rgba(252, 249, 243, 0) 66%);
   }
 }
+.hero-text-shadow { text-shadow: 0 1px 16px rgba(43, 32, 23, 0.4); }
